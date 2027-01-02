@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPGDT Hybrid Cloud v2.12 — Sistem Penanggulangan Gawat Darurat Terpadu</title>
+  <title>SPGDT Hybrid Cloud v2.13 — Sistem Penanggulangan Gawat Darurat Terpadu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,7 +137,7 @@
   <!-- SIDEBAR -->
   <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 sidebar-grad text-slate-100 flex-shrink-0 flex flex-col justify-between shadow-2xl">
     <div>
-      <!-- BRANDING SPGDT v2.12 -->
+      <!-- BRANDING SPGDT v2.13 -->
       <div class="p-5 border-b border-white/10 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
           <div id="brand-icon-slot" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-400/20 to-cyan-500/30 border border-white/20 flex items-center justify-center flex-shrink-0 shadow-inner"></div>
@@ -249,7 +249,7 @@
     <!-- DEMO BANNER -->
     <div id="demo-banner" class="hidden mx-4 lg:mx-6 mt-4 p-3 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 shadow-sm">
       <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-extrabold text-[10px]">DEMO v2.12</span>
+        <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-extrabold text-[10px]">DEMO v2.13</span>
         <span>Menampilkan data simulasi lengkap (3 shift, 6 kategori faskes, waktu HH:mm, riwayat Re-Rujuk &amp; data historis HH:mm). Hubungkan URL GAS untuk sinkronisasi live.</span>
       </div>
       <div class="flex items-center gap-2">
@@ -292,48 +292,72 @@
                 <div class="text-[10px] text-cyan-100 uppercase font-bold">Multi-RS Merujuk</div>
                 <div id="hero-multirs-count" class="font-extrabold text-base text-emerald-200">0 pasien</div>
               </div>
-              <div class="px-3 py-2 rounded-xl bg-white/15 border border-white/20 backdrop-blur-sm">
-                <div class="text-[10px] text-cyan-100 uppercase font-bold">Batal Rujuk</div>
-                <div id="hero-batal-count" class="font-extrabold text-base text-rose-200">0 kasus</div>
-              </div>
+              <button type="button" onclick="jumpToMenerimaWithFilter('BATAL')" class="text-left px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 backdrop-blur-sm transition">
+                <div class="text-[10px] text-amber-100 uppercase font-bold">Batal Rujuk</div>
+                <div id="hero-batal-count" class="font-extrabold text-base text-amber-200">0 kasus</div>
+              </button>
+              <button type="button" onclick="jumpToMenerimaWithFilter('PROSES')" class="text-left px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 backdrop-blur-sm transition">
+                <div class="text-[10px] text-sky-100 uppercase font-bold">Proses / On Konsul</div>
+                <div id="hero-proses-count" class="font-extrabold text-base text-sky-200">0 kasus</div>
+              </button>
             </div>
           </div>
         </div>
 
-        <!-- KPI CARDS DENGAN IKON 3D BERWARNA -->
-        <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-3.5">
-          <!-- Total Masuk -->
-          <div class="kpi-card rounded-2xl p-4 bg-white border-t-4 border-t-cyan-500 border border-slate-200 shadow-sm">
+        <!-- KPI CARDS DENGAN IKON 3D BERWARNA (8 KARTU SIMETRIS 4x2) -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+          <!-- 1. Total Masuk -->
+          <button type="button" onclick="jumpToMenerimaWithFilter('')" class="kpi-card text-left rounded-2xl p-4 bg-white border-t-4 border-t-cyan-500 border border-slate-200 shadow-sm">
             <div class="flex items-start justify-between gap-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-700">Total Masuk</div>
               <span id="kpi-icon-total" class="icon-3d w-9 h-9"></span>
             </div>
             <div id="kpi-total" class="text-2xl font-extrabold text-slate-900 mt-1.5">0</div>
-            <div class="text-[11px] text-slate-500 mt-1">Sesuai filter aktif</div>
-          </div>
+            <div class="text-[11px] text-slate-500 mt-1">Sesuai filter aktif →</div>
+          </button>
 
-          <!-- Diterima -->
-          <div class="kpi-card rounded-2xl p-4 bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/20">
+          <!-- 2. Diterima -->
+          <button type="button" onclick="jumpToMenerimaWithFilter('TERIMA')" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-600/20">
             <div class="flex items-start justify-between gap-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-100">Diterima</div>
               <span id="kpi-icon-terima" class="icon-3d w-9 h-9"></span>
             </div>
             <div id="kpi-terima" class="text-2xl font-extrabold mt-1.5">0</div>
             <div id="kpi-terima-pct" class="text-[11px] text-emerald-100 font-semibold mt-1">0% dari total</div>
-          </div>
+          </button>
 
-          <!-- Ditolak -->
-          <div class="kpi-card rounded-2xl p-4 bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md shadow-rose-600/20">
+          <!-- 3. Ditolak -->
+          <button type="button" onclick="jumpToMenerimaWithFilter('TOLAK')" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow-md shadow-rose-600/20">
             <div class="flex items-start justify-between gap-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-rose-100">Ditolak</div>
               <span id="kpi-icon-tolak" class="icon-3d w-9 h-9"></span>
             </div>
             <div id="kpi-tolak" class="text-2xl font-extrabold mt-1.5">0</div>
             <div id="kpi-tolak-pct" class="text-[11px] text-rose-100 font-semibold mt-1">0% dari total</div>
-          </div>
+          </button>
 
-          <!-- Menunggu Kedatangan (Handover) -->
-          <button onclick="goToHandoverQueue()" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-amber-50 to-orange-50 border-t-4 border-t-amber-500 border border-amber-200 shadow-sm">
+          <!-- 4. BARU v2.13: Batal Rujuk -->
+          <button type="button" onclick="jumpToMenerimaWithFilter('BATAL')" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Batal Rujuk</div>
+              <span id="kpi-icon-batal" class="icon-3d w-9 h-9"></span>
+            </div>
+            <div id="kpi-batal" class="text-2xl font-extrabold mt-1.5">0</div>
+            <div id="kpi-batal-pct" class="text-[11px] text-amber-100 font-semibold mt-1">0% dari total</div>
+          </button>
+
+          <!-- 5. BARU v2.13: Proses / On Konsul / Lainnya -->
+          <button type="button" onclick="jumpToMenerimaWithFilter('PROSES')" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-sky-600/20">
+            <div class="flex items-start justify-between gap-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sky-100">Proses / On Konsul</div>
+              <span id="kpi-icon-proses" class="icon-3d w-9 h-9"></span>
+            </div>
+            <div id="kpi-proses" class="text-2xl font-extrabold mt-1.5">0</div>
+            <div id="kpi-proses-pct" class="text-[11px] text-sky-100 font-semibold mt-1">0% dari total</div>
+          </button>
+
+          <!-- 6. Menunggu Kedatangan (Handover) -->
+          <button type="button" onclick="goToHandoverQueue()" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-amber-50 to-orange-50 border-t-4 border-t-amber-500 border border-amber-200 shadow-sm">
             <div class="flex items-start justify-between gap-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-amber-800">ACC Blm Datang</div>
               <span id="kpi-icon-handover" class="icon-3d w-9 h-9"></span>
@@ -342,8 +366,8 @@
             <div class="text-[11px] text-amber-700 font-semibold mt-1">Antrean lintas shift →</div>
           </button>
 
-          <!-- Avg Respon Time HH:mm -->
-          <button onclick="switchTab('respontime')" class="kpi-card text-left rounded-2xl p-4 bg-white border-t-4 border-t-sky-500 border border-slate-200 shadow-sm">
+          <!-- 7. Avg Respon Time HH:mm -->
+          <button type="button" onclick="switchTab('respontime')" class="kpi-card text-left rounded-2xl p-4 bg-white border-t-4 border-t-sky-500 border border-slate-200 shadow-sm">
             <div class="flex items-start justify-between gap-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700">Avg SPGDT</div>
               <span id="kpi-icon-respon" class="icon-3d w-9 h-9"></span>
@@ -352,15 +376,15 @@
             <div class="text-[11px] text-sky-600 font-semibold mt-1">Menu Respon Time →</div>
           </button>
 
-          <!-- Merujuk Keluar -->
-          <div class="kpi-card rounded-2xl p-4 bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-md shadow-indigo-600/20">
+          <!-- 8. Merujuk Keluar -->
+          <button type="button" onclick="switchTab('merujuk')" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-indigo-600 to-violet-700 text-white shadow-md shadow-indigo-600/20">
             <div class="flex items-start justify-between gap-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-indigo-100">Merujuk Keluar</div>
               <span id="kpi-icon-merujuk" class="icon-3d w-9 h-9"></span>
             </div>
             <div id="kpi-merujuk" class="text-2xl font-extrabold mt-1.5">0</div>
             <div id="kpi-merujuk-sub" class="text-[11px] text-indigo-100 font-semibold mt-1">0 Diterima • 0 Ditolak</div>
-          </div>
+          </button>
         </div>
 
         <!-- WIDGET PREVIEW HANDOVER LINTAS SHIFT DI DASHBOARD -->
@@ -371,7 +395,7 @@
           <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm lg:col-span-2">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
               <div>
-                <h3 class="font-extrabold text-sm text-slate-800">Kebutuhan Ruangan (Terima vs Tolak vs Batal/Proses)</h3>
+                <h3 class="font-extrabold text-sm text-slate-800">Kebutuhan Ruangan (Terima, Tolak, Batal &amp; Proses)</h3>
                 <p class="text-[11px] text-slate-400">Otomatis mengikuti filter aktif di Register Menerima</p>
               </div>
               <span class="px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 text-[10px] font-bold">Top 10 Ruangan</span>
@@ -387,7 +411,7 @@
 
         <!-- REKAP MENERIMA RUJUKAN & PENYEBAB PENOLAKAN RUJUKAN (SEJAJAR) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- KARTU BARU v2.12: DASHBOARD MENERIMA RUJUKAN -->
+          <!-- KARTU BARU v2.13: DASHBOARD MENERIMA RUJUKAN -->
           <div id="card-top-terima" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -422,6 +446,47 @@
               <div id="top-tolak-list" class="space-y-2.5 text-xs"></div>
             </div>
             <div id="top-tolak-footer" class="pt-3 mt-3 border-t border-slate-100"></div>
+          </div>
+        </div>
+
+        <!-- REKAP BATAL RUJUK & PROSES / ON KONSUL / LAINNYA (SEJAJAR — BARU v2.13) -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- KARTU BARU v2.13: REKAP BATAL RUJUK -->
+          <div id="card-top-batal" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-extrabold text-sm text-slate-800">Rekap Batal Rujuk</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-bold">Pembatalan Rujukan</span>
+                </div>
+                <div class="inline-flex rounded-lg border border-amber-200 bg-amber-50/70 p-0.5 text-[10px]">
+                  <button type="button" id="btn-dash-batal-keterangan" onclick="setDashBatalMode('keterangan')" class="px-2 py-0.5 rounded-md font-extrabold bg-amber-500 text-white transition">Alasan</button>
+                  <button type="button" id="btn-dash-batal-ruang" onclick="setDashBatalMode('ruang')" class="px-2 py-0.5 rounded-md font-bold text-amber-900 hover:bg-amber-100 transition">Ruangan</button>
+                  <button type="button" id="btn-dash-batal-faskes" onclick="setDashBatalMode('faskes')" class="px-2 py-0.5 rounded-md font-bold text-amber-900 hover:bg-amber-100 transition">Faskes</button>
+                </div>
+              </div>
+              <div id="top-batal-list" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div id="top-batal-footer" class="pt-3 mt-3 border-t border-slate-100"></div>
+          </div>
+
+          <!-- KARTU BARU v2.13: REKAP PROSES / ON KONSUL / LAINNYA -->
+          <div id="card-top-proses" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2">
+                  <h3 class="font-extrabold text-sm text-slate-800">Rekap Proses / On Konsul / Lainnya</h3>
+                  <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-bold">Sedang Berjalan</span>
+                </div>
+                <div class="inline-flex rounded-lg border border-sky-200 bg-sky-50/70 p-0.5 text-[10px]">
+                  <button type="button" id="btn-dash-proses-status" onclick="setDashProsesMode('status')" class="px-2 py-0.5 rounded-md font-extrabold bg-sky-600 text-white transition">Status</button>
+                  <button type="button" id="btn-dash-proses-ruang" onclick="setDashProsesMode('ruang')" class="px-2 py-0.5 rounded-md font-bold text-sky-800 hover:bg-sky-100 transition">Ruangan</button>
+                  <button type="button" id="btn-dash-proses-faskes" onclick="setDashProsesMode('faskes')" class="px-2 py-0.5 rounded-md font-bold text-sky-800 hover:bg-sky-100 transition">Faskes</button>
+                </div>
+              </div>
+              <div id="top-proses-list" class="space-y-2.5 text-xs"></div>
+            </div>
+            <div id="top-proses-footer" class="pt-3 mt-3 border-t border-slate-100"></div>
           </div>
         </div>
 
@@ -831,7 +896,7 @@
 
         <div id="ai-stats-preview" class="grid grid-cols-2 md:grid-cols-5 gap-3.5"></div>
 
-        <!-- KARTU SOROTAN: KESIMPULAN & MASUKAN GARIS BESAR (v2.12) -->
+        <!-- KARTU SOROTAN: KESIMPULAN & MASUKAN GARIS BESAR (v2.13) -->
         <div id="ai-takeaway-card" class="hidden rounded-2xl border-2 border-emerald-300 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/80 shadow-md p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-200/80">
             <div>
@@ -1046,7 +1111,7 @@
       <input type="hidden" id="m-isRerujuk" value="0" />
       <input type="hidden" id="m-rerujukSeq" value="2" />
 
-      <!-- BANNER MODE UPDATE RE-RUJUK v2.12 (WAKTU, RESPON TIME & PETUGAS TERPISAH PER KEJADIAN) -->
+      <!-- BANNER MODE UPDATE RE-RUJUK v2.13 (WAKTU, RESPON TIME & PETUGAS TERPISAH PER KEJADIAN) -->
       <div id="m-rerujuk-active-banner" class="hidden p-4 rounded-2xl bg-gradient-to-br from-indigo-50 via-white to-cyan-50 border-2 border-indigo-300 text-indigo-950 space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-indigo-200">
           <div>
@@ -1424,7 +1489,7 @@
     <div class="px-5 py-3.5 bg-gradient-to-r from-slate-900 to-teal-900 text-white flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span id="modal-icon-settings" class="icon-3d-sm w-5 h-5"></span>
-        <h3 class="font-bold text-sm">Pengaturan Hybrid Cloud, Diagnostik &amp; Uji Logika v2.12</h3>
+        <h3 class="font-bold text-sm">Pengaturan Hybrid Cloud, Diagnostik &amp; Uji Logika v2.13</h3>
       </div>
       <button onclick="closeModal('modal-settings')" class="text-slate-300 hover:text-white text-xl font-bold leading-none">&times;</button>
     </div>
@@ -1535,8 +1600,8 @@
 
 <script>
 /* ============================================================================
- * SPGDT HYBRID CLOUD v2.12 - FRONTEND ENGINE
- * Revisi v2.12 (8 Poin Lengkap + 3 Tahap Pengujian):
+ * SPGDT HYBRID CLOUD v2.13 - FRONTEND ENGINE
+ * Revisi v2.13 (8 Poin Lengkap + 3 Tahap Pengujian):
  *   1. Filter Aksi: Semua, TERIMA, TOLAK, PROSES (On Konsul/Lainnya), BATAL
  *   2. Bagian 4: Select TERIMA, Select TOLAK (+ Conditional Input wajib), Select Keputusan Rujuk
  *   3. Menu Baru Respon Time (5 variabel waktu a..e, 3 metrik HH:mm mod 1440 mnt)
@@ -1552,12 +1617,12 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzMZLleTXrdMSB0
 
 const STORAGE_KEYS = {
   API_URL: 'SPGDT_HYBRID_API_URL',
-  CACHE_DATA: 'SPGDT_HYBRID_CACHE_V212',
+  CACHE_DATA: 'SPGDT_HYBRID_CACHE_V213',
   AUTO_SYNC: 'SPGDT_HYBRID_AUTOSYNC',
   LAST_PETUGAS: 'SPGDT_LAST_PETUGAS'
 };
 
-// Daftar baku 3 Sistem Rujukan (Revisi v2.12)
+// Daftar baku 3 Sistem Rujukan (Revisi v2.13)
 const SISTEM_RUJUKAN_OPTIONS = ['SISRUTE', 'JAKCONNECT', 'NON SISTEM'];
 
 // Daftar baku 6 Kategori Faskes (Poin 5)
@@ -1616,6 +1681,8 @@ const STATE = {
   colJStyle: 'compact',
   dashTerimaMode: 'status',
   dashTolakMode: 'kategori',
+  dashBatalMode: 'keterangan',
+  dashProsesMode: 'status',
   lastAiMeta: '',
   autoSyncTimer: null,
   clockTimer: null,
@@ -1813,6 +1880,25 @@ function get3dIcon(name, sizeClass = 'w-7 h-7') {
       <rect x="10" y="12" width="44" height="7" rx="3.5" fill="#be123c"/>
       <rect x="24" y="6" width="16" height="6" rx="3" fill="#9f1239"/>
       <path d="M25 26v22M32 26v22M39 26v22" stroke="#ffe4e6" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>`,
+    cancel: `<svg class="${sizeClass}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="gCnl" cx="0.32" cy="0.28" r="0.72"><stop stop-color="#fde68a"/><stop offset="0.52" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/></radialGradient>
+      </defs>
+      <circle cx="32" cy="34" r="24" fill="#7c2d12" opacity="0.28"/>
+      <circle cx="32" cy="31" r="24" fill="url(#gCnl)"/>
+      <path d="M23 22l18 18M41 22L23 40" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <ellipse cx="23" cy="18" rx="8" ry="3.5" fill="#fff" opacity="0.45" transform="rotate(-25 23 18)"/>
+    </svg>`,
+    process: `<svg class="${sizeClass}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="gPrc" cx="0.32" cy="0.28" r="0.72"><stop stop-color="#7dd3fc"/><stop offset="0.55" stop-color="#0284c7"/><stop offset="1" stop-color="#1d4ed8"/></radialGradient>
+      </defs>
+      <circle cx="32" cy="34" r="24" fill="#1e3a8a" opacity="0.28"/>
+      <circle cx="32" cy="31" r="24" fill="url(#gPrc)"/>
+      <path d="M44 27a13 13 0 00-22-5m-2 6l2-6 6 2" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 35a13 13 0 0022 5m2-6l-2 6-6-2" stroke="#bae6fd" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <ellipse cx="23" cy="18" rx="8" ry="3.5" fill="#fff" opacity="0.42" transform="rotate(-25 23 18)"/>
     </svg>`
   };
   return icons[name] || icons.pulse;
@@ -1834,6 +1920,8 @@ function hydrateStatic3dIcons() {
     'kpi-icon-total': ['hospital', 'w-9 h-9'],
     'kpi-icon-terima': ['check', 'w-9 h-9'],
     'kpi-icon-tolak': ['alert', 'w-9 h-9'],
+    'kpi-icon-batal': ['cancel', 'w-9 h-9'],
+    'kpi-icon-proses': ['process', 'w-9 h-9'],
     'kpi-icon-handover': ['hourglass', 'w-9 h-9'],
     'kpi-icon-respon': ['timer', 'w-9 h-9'],
     'kpi-icon-merujuk': ['ambulance', 'w-9 h-9'],
@@ -1863,7 +1951,7 @@ function hydrateStatic3dIcons() {
   });
 }
 
-// ================= DEMO DATASET v2.12 (3 SHIFT, 6 FASKES, HH:mm, RE-RUJUK & LEGACY) =================
+// ================= DEMO DATASET v2.13 (3 SHIFT, 6 FASKES, HH:mm, RE-RUJUK & LEGACY) =================
 const DEMO_MENERIMA = [
   {
     id:'Jan 2027::5', sheetName:'Jan 2027', rowIndex:5, tanggal:'31/12/2026', shift:'MALAM',
@@ -2421,7 +2509,7 @@ function parseRowTimestamp(dateStr, timeStr) {
   return new Date(parts[0], parts[1] - 1, parts[2], h, m, s, 0).getTime();
 }
 
-// POIN 6 & v2.12: Aturan Baku 3 Shift WIB & Shift Malam Lintas Hari
+// POIN 6 & v2.13: Aturan Baku 3 Shift WIB & Shift Malam Lintas Hari
 // PAGI  : 07:00 - 13:59 (Tanggal D)
 // SORE  : 14:00 - 20:59 (Tanggal D)
 // MALAM : 21:00 - 06:59 Hari Berikutnya (Tanggal D 21:00 s/d Tanggal D+1 06:59)
@@ -2600,7 +2688,7 @@ function isMenungguKedatangan(row) {
   return true;
 }
 
-// POIN 2 & v2.12: Conditional Parsing / Combining Alasan Tolak (sinkron 6 nilai baku Sheets + detail)
+// POIN 2 & v2.13: Conditional Parsing / Combining Alasan Tolak (sinkron 6 nilai baku Sheets + detail)
 function parseTolakValue(fullStr) {
   const s = safeStr(fullStr);
   if (!s) return { option: '', detail: '', requiresDetail: false, isLegacy: false };
@@ -2635,7 +2723,7 @@ function combineTolakValue(selectedOption, detailText) {
   return opt;
 }
 
-// POIN 4 & v2.12: Builder & Parser Log Re-Rujuk Terstruktur (Waktu, 3 Metrik RT & Petugas Independen)
+// POIN 4 & v2.13: Builder & Parser Log Re-Rujuk Terstruktur (Waktu, 3 Metrik RT & Petugas Independen)
 function buildRerujukLogV210(opts) {
   const seq = parseInt(opts.seq, 10) || 2;
   const tgl = isoToDdMmYyyy(opts.tanggal) || safeStr(opts.tanggal) || getTodayDdMmYyyy();
@@ -2659,7 +2747,7 @@ function parseRerujukLogs(keteranganStr) {
   if (!ket) return [];
   const entries = [];
 
-  // 1. Format Terstruktur v2.12 & v2.6-v2.12: [Re-Rujuk #N | ...]
+  // 1. Format Terstruktur v2.13 & v2.6-v2.13: [Re-Rujuk #N | ...]
   const reBracket = /\[Re-Rujuk\s*#(\d+)\s*\|([^\]]+)\]/gi;
   let m;
   while ((m = reBracket.exec(ket)) !== null) {
@@ -2667,7 +2755,7 @@ function parseRerujukLogs(keteranganStr) {
     const segs = m[2].split('|').map(s => safeStr(s)).filter(Boolean);
     if (!segs.length) continue;
 
-    // Cek apakah mengandung key-value v2.12 (Kirim: / Terima: / Petugas:)
+    // Cek apakah mengandung key-value v2.13 (Kirim: / Terima: / Petugas:)
     const isV210 = segs.some(s => /^(Kirim|Terima|KonsulIGD|KonsulSp|Jawab|RT|Petugas|DrIGD)\s*:/i.test(s));
     if (isV210) {
       let tanggal = '';
@@ -2724,7 +2812,7 @@ function parseRerujukLogs(keteranganStr) {
         source: 'v210'
       });
     } else if (segs.length >= 3) {
-      // Format v2.6-v2.12: [Re-Rujuk #2 | 01/01/2027 14:25:00 | Shift SORE | ACC / Bed Tersedia]
+      // Format v2.6-v2.13: [Re-Rujuk #2 | 01/01/2027 14:25:00 | Shift SORE | ACC / Bed Tersedia]
       const dtRaw = segs[0];
       const dtParts = dtRaw.split(/\s+/);
       const tglIso = parseDateToIso(dtParts[0]);
@@ -2800,7 +2888,7 @@ function inferAksiFromRerujukNote(statusNote, fallbackRow) {
   return fallbackRow ? getAksiStatus(fallbackRow) : 'PROSES';
 }
 
-// v2.12: Ekspansi setiap baris Menerima menjadi daftar kejadian Respon Time independen
+// v2.13: Ekspansi setiap baris Menerima menjadi daftar kejadian Respon Time independen
 // (Kejadian #1 + setiap Re-Rujuk #2/#3... yang memiliki timestamp terpisah & petugas sendiri)
 function expandResponTimeEvents(menerimaRows) {
   const rows = (Array.isArray(menerimaRows) ? menerimaRows : []).filter(isValidMenerimaRow);
@@ -2811,7 +2899,7 @@ function expandResponTimeEvents(menerimaRows) {
     const timedLogs = logs.filter(l => l.hasTimeMetrics);
     const m1 = computeRowResponMetrics(r);
     const hasAnyRerujuk = logs.length > 0;
-    // Deteksi anomali data historis pra-v2.12 (b-a > 2 jam pada baris yang punya Re-Rujuk lama tanpa waktu terpisah)
+    // Deteksi anomali data historis pra-v2.13 (b-a > 2 jam pada baris yang punya Re-Rujuk lama tanpa waktu terpisah)
     const legacyAnomaly = Boolean(m1.spgdtSec !== null && m1.spgdtSec > 7200 && hasAnyRerujuk && timedLogs.length === 0);
 
     // Event #1: Kejadian Awal
@@ -3105,15 +3193,15 @@ function updateConnectionBadge() {
     dot.className = outdated
       ? 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0'
       : 'w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0';
-    label.textContent = srvVer ? `GAS Native • Srv v${srvVer}` : 'GAS Native v2.12';
-    if (outdated) sub.textContent = 'Update Code.gs ke v2.12!';
+    label.textContent = srvVer ? `GAS Native • Srv v${srvVer}` : 'GAS Native v2.13';
+    if (outdated) sub.textContent = 'Update Code.gs ke v2.12+!';
     banner.classList.add('hidden');
   } else if (STATE.mode === 'vercel_api') {
     dot.className = outdated
       ? 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0'
       : 'w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0';
-    label.textContent = srvVer ? `Hybrid • Srv v${srvVer}` : 'Hybrid Cloud v2.12';
-    if (outdated) sub.textContent = 'Deploy Code.gs v2.12 (New ver)';
+    label.textContent = srvVer ? `Hybrid • Srv v${srvVer}` : 'Hybrid Cloud v2.13';
+    if (outdated) sub.textContent = 'Deploy Code.gs v2.12+ (New ver)';
     banner.classList.add('hidden');
   } else {
     dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0';
@@ -3182,7 +3270,7 @@ async function syncAllData(manual = false) {
     if (!STATE.merujuk.length) STATE.merujuk = JSON.parse(JSON.stringify(DEMO_MERUJUK)).map(normalizeLoadedMerujukRow);
     STATE.headerMapInfo = { matchedCount: 29, expectedCount: 29, totalCols: 29, extraColumns: [] };
     refreshAllViews();
-    if (manual) showToast('Mode Demo v2.12 aktif. Hubungkan URL GAS untuk data live.', 'warning');
+    if (manual) showToast('Mode Demo v2.13 aktif. Hubungkan URL GAS untuk data live.', 'warning');
     return;
   }
 
@@ -3357,7 +3445,7 @@ async function promptCreateSheet(type) {
     sourceList = (STATE.kendalaInfo && Array.isArray(STATE.kendalaInfo.sheets)) ? STATE.kendalaInfo.sheets : [];
     defaultSource = (STATE.kendalaInfo && STATE.kendalaInfo.activeSheet) || sourceList[0] || '';
     if (STATE.mode !== 'demo' && !sourceList.length) {
-      showToast('Muat Tab Spreadsheet Laporan terlebih dahulu (pastikan backend Code.gs sudah versi v2.12).', 'warning');
+      showToast('Muat Tab Spreadsheet Laporan terlebih dahulu (pastikan backend Code.gs sudah versi v2.13).', 'warning');
       return;
     }
   } else {
@@ -4386,7 +4474,7 @@ async function submitMenerima(e) {
     petugasSpgdt: petugas
   };
 
-  // POIN 4 & v2.12: Format log terstruktur Re-Rujuk (waktu a..e, RT independen & petugas shift Re-Rujuk)
+  // POIN 4 & v2.13: Format log terstruktur Re-Rujuk (waktu a..e, RT independen & petugas shift Re-Rujuk)
   let rerujukNote = '';
   if (isRerujuk && rowIndex) {
     const rrTgl = isoToDdMmYyyy(document.getElementById('m-rr-tanggal').value) || getTodayDdMmYyyy();
@@ -5310,8 +5398,32 @@ function getTolakCategoryLabel(rawTolak) {
   return { category: cleanCat, detail: safeStr(parsed.detail) };
 }
 
+function getBatalReasonLabel(row) {
+  const rawKet = safeStr(row.keterangan)
+    .replace(/\[Re-Rujuk[^\]]*\]/gi, '')
+    .replace(/\[Kirim ulang[^\]]*\]/gi, '')
+    .replace(/\[Tiba Shift[^\]]*\]/gi, '')
+    .replace(/\|+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (rawKet) return rawKet.length > 65 ? (rawKet.slice(0, 62) + '…') : rawKet;
+  const kep = safeStr(row.keputusanRujuk);
+  if (kep && kep.toUpperCase() !== 'BATAL RUJUK') return kep;
+  return 'Batal Rujuk (Belum Dirinci)';
+}
+
+function getProsesSubStatusLabel(row) {
+  const kep = safeStr(row.keputusanRujuk);
+  const kepU = kep.toUpperCase();
+  if (kepU.indexOf('ON KONSUL') !== -1) return 'ON KONSUL';
+  if (kep) return kep;
+  return 'Menunggu Keputusan (Belum ACC/Tolak)';
+}
+
 function computeStats(list) {
   let terima = 0, tolak = 0, batal = 0, proses = 0, rerujukCases = 0;
+  let batalPascaAcc = 0, batalPraAcc = 0;
+  let prosesOnKonsul = 0, prosesLainnya = 0;
   let spgdtSecList = [], jawabSecList = [], igdSecList = [];
   const byRuang = {};
   const byTerima = {};
@@ -5320,6 +5432,12 @@ function computeStats(list) {
   const byTolak = {};
   const byTolakGrouped = {};
   const byTolakDetails = {};
+  const byBatal = {};
+  const byBatalRuang = {};
+  const byBatalFaskes = {};
+  const byProses = {};
+  const byProsesRuang = {};
+  const byProsesFaskes = {};
   const byFaskes = {};
   const byShift = { PAGI: 0, SORE: 0, MALAM: 0 };
   const bySistem = { SISRUTE: 0, JAKCONNECT: 0, 'NON SISTEM': 0 };
@@ -5345,10 +5463,12 @@ function computeStats(list) {
     });
 
     const rg = safeStr(r.kebutuhanRuangan).toUpperCase() || 'TIDAK DIISI';
-    if (!byRuang[rg]) byRuang[rg] = { terima: 0, tolak: 0, lain: 0 };
+    const fkCat = safeStr(r.faskes).toUpperCase() || 'LAINNYA';
+    if (!byRuang[rg]) byRuang[rg] = { terima: 0, tolak: 0, batal: 0, proses: 0, lain: 0 };
     if (st === 'TERIMA') byRuang[rg].terima++;
     else if (st === 'TOLAK') byRuang[rg].tolak++;
-    else byRuang[rg].lain++;
+    else if (st === 'BATAL') { byRuang[rg].batal++; byRuang[rg].lain++; }
+    else { byRuang[rg].proses++; byRuang[rg].lain++; }
 
     if (st === 'TERIMA') {
       const catTerima = normalizeTerimaCategory(r.terima);
@@ -5373,7 +5493,24 @@ function computeStats(list) {
       }
     }
 
-    const fkCat = safeStr(r.faskes).toUpperCase() || 'LAINNYA';
+    if (st === 'BATAL') {
+      const bReason = getBatalReasonLabel(r);
+      byBatal[bReason] = (byBatal[bReason] || 0) + 1;
+      byBatalRuang[rg] = (byBatalRuang[rg] || 0) + 1;
+      byBatalFaskes[fkCat] = (byBatalFaskes[fkCat] || 0) + 1;
+      if (safeStr(r.terima) || safeStr(r.jamAcc)) batalPascaAcc++;
+      else batalPraAcc++;
+    }
+
+    if (st === 'PROSES') {
+      const pLabel = getProsesSubStatusLabel(r);
+      byProses[pLabel] = (byProses[pLabel] || 0) + 1;
+      byProsesRuang[rg] = (byProsesRuang[rg] || 0) + 1;
+      byProsesFaskes[fkCat] = (byProsesFaskes[fkCat] || 0) + 1;
+      if (pLabel === 'ON KONSUL') prosesOnKonsul++;
+      else prosesLainnya++;
+    }
+
     byFaskes[fkCat] = (byFaskes[fkCat] || 0) + 1;
 
     const sh = safeStr(r.shift).toUpperCase();
@@ -5391,12 +5528,16 @@ function computeStats(list) {
   return {
     total: list.length,
     terima, tolak, batal, proses,
+    batalPascaAcc, batalPraAcc,
+    prosesOnKonsul, prosesLainnya,
     rerujukCases,
     avgSpgdtStr: avgSpgdtSec !== null ? durationSecToHHmmss(avgSpgdtSec) : '00:00',
     avgJawabStr: avgJawabSec !== null ? durationSecToHHmmss(avgJawabSec) : '00:00',
     avgIgdStr: avgIgdSec !== null ? durationSecToHHmmss(avgIgdSec) : '00:00',
     byRuang, byTerima, byTerimaRuang, byTerimaKeputusan,
     byTolak, byTolakGrouped, byTolakDetails,
+    byBatal, byBatalRuang, byBatalFaskes,
+    byProses, byProsesRuang, byProsesFaskes,
     byFaskes, byShift, bySistem
   };
 }
@@ -5427,13 +5568,41 @@ function setDashTolakMode(mode) {
   renderDashboard();
 }
 
-function jumpToMenerimaWithFilter(aksi, ruangan = '', searchQuery = '') {
+function setDashBatalMode(mode) {
+  STATE.dashBatalMode = (mode === 'ruang' || mode === 'faskes') ? mode : 'keterangan';
+  ['keterangan', 'ruang', 'faskes'].forEach(m => {
+    const btn = document.getElementById('btn-dash-batal-' + m);
+    if (!btn) return;
+    const active = (STATE.dashBatalMode === m);
+    btn.className = active
+      ? 'px-2 py-0.5 rounded-md font-extrabold bg-amber-500 text-white transition'
+      : 'px-2 py-0.5 rounded-md font-bold text-amber-900 hover:bg-amber-100 transition';
+  });
+  renderDashboard();
+}
+
+function setDashProsesMode(mode) {
+  STATE.dashProsesMode = (mode === 'ruang' || mode === 'faskes') ? mode : 'status';
+  ['status', 'ruang', 'faskes'].forEach(m => {
+    const btn = document.getElementById('btn-dash-proses-' + m);
+    if (!btn) return;
+    const active = (STATE.dashProsesMode === m);
+    btn.className = active
+      ? 'px-2 py-0.5 rounded-md font-extrabold bg-sky-600 text-white transition'
+      : 'px-2 py-0.5 rounded-md font-bold text-sky-800 hover:bg-sky-100 transition';
+  });
+  renderDashboard();
+}
+
+function jumpToMenerimaWithFilter(aksi, ruangan = '', searchQuery = '', faskesCat = '') {
   switchTab('menerima');
   const aksiEl = document.getElementById('f-aksi');
   const rgEl = document.getElementById('f-ruangan');
+  const fkEl = document.getElementById('f-faskes');
   const qEl = document.getElementById('f-search');
   if (aksiEl) aksiEl.value = aksi || '';
   if (rgEl) rgEl.value = ruangan || '';
+  if (fkEl) fkEl.value = faskesCat ? ('JENIS:' + faskesCat.toUpperCase()) : '';
   if (qEl) qEl.value = searchQuery || '';
   applyFiltersMenerima(true);
 }
@@ -5445,6 +5614,14 @@ function renderDashboard() {
   document.getElementById('kpi-terima-pct').textContent = s.total ? Math.round((s.terima / s.total) * 100) + '% dari total' : '0%';
   document.getElementById('kpi-tolak').textContent = s.tolak;
   document.getElementById('kpi-tolak-pct').textContent = s.total ? Math.round((s.tolak / s.total) * 100) + '% dari total' : '0%';
+  const kpiBatal = document.getElementById('kpi-batal');
+  const kpiBatalPct = document.getElementById('kpi-batal-pct');
+  if (kpiBatal) kpiBatal.textContent = s.batal;
+  if (kpiBatalPct) kpiBatalPct.textContent = s.total ? Math.round((s.batal / s.total) * 100) + '% dari total' : '0%';
+  const kpiProses = document.getElementById('kpi-proses');
+  const kpiProsesPct = document.getElementById('kpi-proses-pct');
+  if (kpiProses) kpiProses.textContent = s.proses;
+  if (kpiProsesPct) kpiProsesPct.textContent = s.total ? Math.round((s.proses / s.total) * 100) + '% dari total' : '0%';
   document.getElementById('kpi-respon').textContent = s.avgSpgdtStr;
   const merujukGroups = STATE.filteredMerujukGroups || groupMerujukCases(STATE.filteredMerujuk);
   document.getElementById('kpi-merujuk').textContent = merujukGroups.length;
@@ -5457,10 +5634,12 @@ function renderDashboard() {
   document.getElementById('hero-rerujuk-count').textContent = `${s.rerujukCases} kasus`;
   document.getElementById('hero-multirs-count').textContent = `${uniqueMerujukCases} pasien`;
   document.getElementById('hero-batal-count').textContent = `${s.batal} kasus`;
+  const heroProsesEl = document.getElementById('hero-proses-count');
+  if (heroProsesEl) heroProsesEl.textContent = `${s.proses} kasus`;
   document.getElementById('hero-summary-line').textContent =
-    `${s.total} rujukan masuk • ${s.terima} diterima • ${s.tolak} ditolak • Avg SPGDT ${s.avgSpgdtStr} • Avg Jawab ${s.avgJawabStr} • Shift ${getCurrentShiftWib()} (WIB).`;
+    `${s.total} masuk • ${s.terima} diterima • ${s.tolak} ditolak • ${s.batal} batal • ${s.proses} proses/konsul • Avg SPGDT ${s.avgSpgdtStr} • Shift ${getCurrentShiftWib()} (WIB).`;
 
-  // === v2.12: KARTU DASHBOARD MENERIMA RUJUKAN (SERAGAM DENGAN PENOLAKAN) ===
+  // === v2.13: KARTU DASHBOARD MENERIMA RUJUKAN (SERAGAM DENGAN PENOLAKAN) ===
   const terimaListEl = document.getElementById('top-terima-list');
   const terimaFootEl = document.getElementById('top-terima-footer');
   if (terimaListEl) {
@@ -5564,6 +5743,118 @@ function renderDashboard() {
       </div>`;
   }
 
+  // === v2.13: KARTU BARU REKAP BATAL RUJUK ===
+  const batalListEl = document.getElementById('top-batal-list');
+  const batalFootEl = document.getElementById('top-batal-footer');
+  if (batalListEl) {
+    let entriesBatal = [];
+    if (STATE.dashBatalMode === 'ruang') {
+      entriesBatal = Object.entries(s.byBatalRuang).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    } else if (STATE.dashBatalMode === 'faskes') {
+      entriesBatal = Object.entries(s.byBatalFaskes).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    } else {
+      entriesBatal = Object.entries(s.byBatal).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    }
+
+    const maxB = entriesBatal.length ? entriesBatal[0][1] : 1;
+    batalListEl.innerHTML = entriesBatal.length
+      ? entriesBatal.map(([k, v]) => {
+          const pct = s.batal ? Math.round((v / s.batal) * 100) : 0;
+          const barW = Math.max(4, Math.round((v / maxB) * 100));
+          let clickAttr = `onclick="jumpToMenerimaWithFilter('BATAL', '', '${escapeHtml(k === 'Batal Rujuk (Belum Dirinci)' ? '' : k.replace(/…$/, ''))}')"`;
+          if (STATE.dashBatalMode === 'ruang') {
+            clickAttr = `onclick="jumpToMenerimaWithFilter('BATAL', '${escapeHtml(k === 'TIDAK DIISI' ? '' : k)}', '')"`;
+          } else if (STATE.dashBatalMode === 'faskes') {
+            clickAttr = `onclick="jumpToMenerimaWithFilter('BATAL', '', '', '${escapeHtml(k === 'LAINNYA' ? '' : k)}')"`;
+          }
+          return `<div ${clickAttr} class="group cursor-pointer rounded-lg p-1 -mx-1 hover:bg-amber-50/70 transition" title="Klik untuk melihat daftar pasien Batal Rujuk di Register Menerima">
+            <div class="flex justify-between gap-2 mb-0.5">
+              <span class="font-semibold text-slate-700 group-hover:text-amber-900">${escapeHtml(k)}</span>
+              <span class="font-extrabold text-amber-600 whitespace-nowrap">${v}x <span class="font-semibold text-slate-400 text-[10px]">(${pct}%)</span></span>
+            </div>
+            <div class="h-2 bg-amber-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-300" style="width:${barW}%"></div>
+            </div>
+          </div>`;
+        }).join('')
+      : `<div class="text-slate-400">Tidak ada kasus Batal Rujuk pada filter aktif.</div>`;
+
+    if (batalFootEl) {
+      const pctBatalAll = s.total ? Math.round((s.batal / s.total) * 100) : 0;
+      batalFootEl.innerHTML = `
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-1.5 rounded-xl bg-amber-50 border border-amber-200">
+            <div class="text-[9px] font-bold uppercase text-amber-800">Total Batal</div>
+            <div class="text-sm font-extrabold text-amber-950">${s.batal} <span class="text-[10px] font-semibold">(${pctBatalAll}%)</span></div>
+          </div>
+          <div class="p-1.5 rounded-xl bg-orange-50 border border-orange-200">
+            <div class="text-[9px] font-bold uppercase text-orange-700">Pasca ACC</div>
+            <div class="text-sm font-extrabold text-orange-900">${s.batalPascaAcc}</div>
+          </div>
+          <div class="p-1.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[9px] font-bold uppercase text-slate-600">Pra-ACC</div>
+            <div class="text-sm font-extrabold text-slate-800">${s.batalPraAcc}</div>
+          </div>
+        </div>`;
+    }
+  }
+
+  // === v2.13: KARTU BARU REKAP PROSES / ON KONSUL / LAINNYA ===
+  const prosesListEl = document.getElementById('top-proses-list');
+  const prosesFootEl = document.getElementById('top-proses-footer');
+  if (prosesListEl) {
+    let entriesProses = [];
+    if (STATE.dashProsesMode === 'ruang') {
+      entriesProses = Object.entries(s.byProsesRuang).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    } else if (STATE.dashProsesMode === 'faskes') {
+      entriesProses = Object.entries(s.byProsesFaskes).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    } else {
+      entriesProses = Object.entries(s.byProses).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    }
+
+    const maxP = entriesProses.length ? entriesProses[0][1] : 1;
+    prosesListEl.innerHTML = entriesProses.length
+      ? entriesProses.map(([k, v]) => {
+          const pct = s.proses ? Math.round((v / s.proses) * 100) : 0;
+          const barW = Math.max(4, Math.round((v / maxP) * 100));
+          let clickAttr = `onclick="jumpToMenerimaWithFilter('PROSES', '', '${escapeHtml(k === 'Menunggu Keputusan (Belum ACC/Tolak)' ? '' : k)}')"`;
+          if (STATE.dashProsesMode === 'ruang') {
+            clickAttr = `onclick="jumpToMenerimaWithFilter('PROSES', '${escapeHtml(k === 'TIDAK DIISI' ? '' : k)}', '')"`;
+          } else if (STATE.dashProsesMode === 'faskes') {
+            clickAttr = `onclick="jumpToMenerimaWithFilter('PROSES', '', '', '${escapeHtml(k === 'LAINNYA' ? '' : k)}')"`;
+          }
+          return `<div ${clickAttr} class="group cursor-pointer rounded-lg p-1 -mx-1 hover:bg-sky-50/70 transition" title="Klik untuk melihat daftar pasien Proses / On Konsul di Register Menerima">
+            <div class="flex justify-between gap-2 mb-0.5">
+              <span class="font-semibold text-slate-700 group-hover:text-sky-900">${escapeHtml(k)}</span>
+              <span class="font-extrabold text-sky-600 whitespace-nowrap">${v}x <span class="font-semibold text-slate-400 text-[10px]">(${pct}%)</span></span>
+            </div>
+            <div class="h-2 bg-sky-100 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-sky-500 to-blue-600 rounded-full transition-all duration-300" style="width:${barW}%"></div>
+            </div>
+          </div>`;
+        }).join('')
+      : `<div class="text-slate-400">Tidak ada kasus Proses / On Konsul pada filter aktif.</div>`;
+
+    if (prosesFootEl) {
+      const pctProsesAll = s.total ? Math.round((s.proses / s.total) * 100) : 0;
+      prosesFootEl.innerHTML = `
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-1.5 rounded-xl bg-sky-50 border border-sky-200">
+            <div class="text-[9px] font-bold uppercase text-sky-700">On Konsul</div>
+            <div class="text-sm font-extrabold text-sky-900">${s.prosesOnKonsul}</div>
+          </div>
+          <div class="p-1.5 rounded-xl bg-indigo-50 border border-indigo-200">
+            <div class="text-[9px] font-bold uppercase text-indigo-700">Menunggu / Lain</div>
+            <div class="text-sm font-extrabold text-indigo-900">${s.prosesLainnya}</div>
+          </div>
+          <div class="p-1.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[9px] font-bold uppercase text-slate-600">Total Proses</div>
+            <div class="text-sm font-extrabold text-slate-800">${s.proses} <span class="text-[10px] font-semibold">(${pctProsesAll}%)</span></div>
+          </div>
+        </div>`;
+    }
+  }
+
   // POIN 5 & 6: Distribusi 6 Kategori Faskes Baku, 3 Shift & 3 Sistem Rujukan
   const faskesEntries = Object.entries(s.byFaskes).sort((a, b) => b[1] - a[1]);
   const maxF = Math.max(1, ...faskesEntries.map(x => x[1]));
@@ -5620,7 +5911,7 @@ function renderDashboard() {
 
   if (typeof Chart !== 'undefined') {
     const ruangEntries = Object.entries(s.byRuang)
-      .sort((a, b) => (b[1].terima + b[1].tolak + b[1].lain) - (a[1].terima + a[1].tolak + a[1].lain))
+      .sort((a, b) => (b[1].terima + b[1].tolak + b[1].batal + b[1].proses) - (a[1].terima + a[1].tolak + a[1].batal + a[1].proses))
       .slice(0, 10);
 
     const ctx1 = document.getElementById('chart-ruangan');
@@ -5632,7 +5923,8 @@ function renderDashboard() {
         datasets: [
           { label: 'TERIMA', data: ruangEntries.map(x => x[1].terima), backgroundColor: '#10b981', borderRadius: 5 },
           { label: 'TOLAK', data: ruangEntries.map(x => x[1].tolak), backgroundColor: '#f43f5e', borderRadius: 5 },
-          { label: 'PROSES / BATAL', data: ruangEntries.map(x => x[1].lain), backgroundColor: '#f59e0b', borderRadius: 5 }
+          { label: 'BATAL RUJUK', data: ruangEntries.map(x => x[1].batal), backgroundColor: '#f59e0b', borderRadius: 5 },
+          { label: 'PROSES / ON KONSUL', data: ruangEntries.map(x => x[1].proses), backgroundColor: '#0ea5e9', borderRadius: 5 }
         ]
       },
       options: {
@@ -6253,7 +6545,7 @@ function generateLocalHeuristicMarkdown(summary) {
 ${summary.topAlasanTolak.length ? summary.topAlasanTolak.map(x => '- ' + x).join('\n') : '- Tidak ada kasus penolakan pada periode ini.'}
 
 ## 5. Tindak Lanjut & Catatan AI
-- Hubungkan backend GAS v2.12 yang memiliki \`GEMINI_API_KEY\` di Script Properties untuk narasi analisis klinis menyeluruh langsung dari Gemini AI.`;
+- Hubungkan backend GAS v2.13 yang memiliki \`GEMINI_API_KEY\` di Script Properties untuk narasi analisis klinis menyeluruh langsung dari Gemini AI.`;
 }
 
 function renderMarkdownSafe(md) {
@@ -6372,7 +6664,7 @@ async function runGeminiAnalysis() {
       const colJCompact = buildColJHeuristicText(summary);
       const colJMedium = buildColJMediumText(summary);
       STATE.lastAiText = md;
-      STATE.lastAiMeta = `Analisis Lokal v2.12 • ${ds.label} • ${getTodayDdMmYyyy()} ${getCurrentTimeHHmmss()}`;
+      STATE.lastAiMeta = `Analisis Lokal v2.13 • ${ds.label} • ${getTodayDdMmYyyy()} ${getCurrentTimeHHmmss()}`;
       document.getElementById('ai-meta-info').textContent = STATE.lastAiMeta;
       renderAiTakeawayCard(takeaway, STATE.lastAiMeta);
       document.getElementById('ai-output').innerHTML = renderMarkdownSafe(md);
@@ -6698,7 +6990,7 @@ function printRegisterMenerima() {
 
   document.getElementById('print-container').innerHTML = `
     <div style="text-align:center; margin-bottom:6px; font-family:Arial,sans-serif;">
-      <div style="font-size:12pt; font-weight:800;">LAPORAN REGISTER MENERIMA RUJUKAN SPGDT (v2.12)</div>
+      <div style="font-size:12pt; font-weight:800;">LAPORAN REGISTER MENERIMA RUJUKAN SPGDT (v2.13)</div>
       <div style="font-size:8pt; color:#334155;">Filter: ${escapeHtml(buildFilterSummaryText())} • Dicetak: ${getTodayDdMmYyyy()} ${getCurrentTimeHHmmss()} WIB • Total: ${rows.length} baris</div>
     </div>
     <table class="print-table print-menerima-table">
@@ -6862,65 +7154,65 @@ function runStage1SelfTests() {
   // Kompatibilitas Data Lama HH:mm:ss -> HH:mm & Input 24H ketat (tolak AM/PM & >23:59)
   assert('1.9', 'Normalisasi 24H (08:05:45->08:05, 0830->08:30, tolak 25:00 & PM)', '08:05|08:30||',
     `${normalizeTimeStr('08:05:45')}|${normalizeTimeStr('0830')}|${normalizeTimeStr('25:00')}|${normalizeTimeStr('08:30 PM')}`);
-  // Test v2.12 (1.10): Pagination 20/halaman (45 data = 3 hal, hal 3 = 5 data, no 41-45)
+  // Test v2.13 (1.10): Pagination 20/halaman (45 data = 3 hal, hal 3 = 5 data, no 41-45)
   const mock45 = Array.from({ length: 45 }, (_, i) => i + 1);
   const pg3 = paginateArray(mock45, 3, 20);
   const pgClamp = paginateArray(mock45.slice(0, 40), 3, 20);
   assert('1.10', 'Pagination 20/Hal (45->3 hal, hal 3: 41-45, auto-clamp 40->hal 2)', '3|41|45|2',
     `${pg3.totalPages}|${pg3.startNum}|${pg3.endNum}|${pgClamp.page}`);
-  // Test v2.12 (1.11): Zero <input type="time"> & Tanpa Badge Header Map
+  // Test v2.13 (1.11): Zero <input type="time"> & Tanpa Badge Header Map
   assert('1.11', 'Zero Native Time Input (Bebas AM/PM) & UI Bersih', '0|true',
     `${document.querySelectorAll('input[type="time"]').length}|${!document.getElementById('badge-header-sync')}`);
-  // Test v2.12 (1.12): 3 Opsi Baku Sistem Rujukan & Anti-Double Multi-RS
+  // Test v2.13 (1.12): 3 Opsi Baku Sistem Rujukan & Anti-Double Multi-RS
   const formSrOpts = Array.from(document.querySelectorAll('#m-sistemRujukan option')).map(o => o.value).filter(Boolean).join('|');
   const testGroups = groupMerujukCases(DEMO_MERUJUK);
   assert('1.12', 'Sistem Rujukan 3 Baku & Anti-Double Merujuk Multi-RS', 'SISRUTE|JAKCONNECT|NON SISTEM::1|3|DITERIMA',
     `${formSrOpts}::${testGroups.length}|${testGroups[0] ? testGroups[0].destinations.length : 0}|${testGroups[0] ? testGroups[0].overallStatus : ''}`);
-  // Test v2.12 (1.13): Geometri Jam Analog 24H Dual-Ring (Luar 00/03/06/09 & Dalam 12/15/18/21 + Menit 00/15/30/45)
+  // Test v2.13 (1.13): Geometri Jam Analog 24H Dual-Ring (Luar 00/03/06/09 & Dalam 12/15/18/21 + Menit 00/15/30/45)
   assert('1.13', 'Jam Analog 24H Dual-Ring & Menit',
     '0|3|6|9::12|15|18|21::0|15|30|45',
     `${analogCoordsToHour24(0,-86)}|${analogCoordsToHour24(86,0)}|${analogCoordsToHour24(0,86)}|${analogCoordsToHour24(-86,0)}::${analogCoordsToHour24(0,-54)}|${analogCoordsToHour24(54,0)}|${analogCoordsToHour24(0,54)}|${analogCoordsToHour24(-54,0)}::${analogCoordsToMinute(0,-84)}|${analogCoordsToMinute(84,0)}|${analogCoordsToMinute(0,84)}|${analogCoordsToMinute(-84,0)}`);
-  // Test v2.12 (1.14): Tarikan Kolom C-G (Masuk Menerima & Keluar Merujuk anti-double pada 01/01/2027 Shift PAGI)
+  // Test v2.13 (1.14): Tarikan Kolom C-G (Masuk Menerima & Keluar Merujuk anti-double pada 01/01/2027 Shift PAGI)
   const lapDemo = computeLaporanShiftMetrics('2027-01-01', 'PAGI', DEMO_MENERIMA, DEMO_MERUJUK);
   assert('1.14', 'Tarikan C-G Laporan SPGDT (01/01/2027 PAGI: C=2, D=1, E=1, F=1, G=1)', '2|1|1|1|1',
     `${lapDemo.totalRujukMasuk}|${lapDemo.totalDiterima}|${lapDemo.totalDitolak}|${lapDemo.totalRujukKeluar}|${lapDemo.totalDiterimaRsLain}`);
-  // Test v2.12 (1.15): Aturan Baku Shift Malam Lintas Hari (01/01/2027 21:00 - 02/01/2027 06:59) + Lintas Tahun & Bulan
+  // Test v2.13 (1.15): Aturan Baku Shift Malam Lintas Hari (01/01/2027 21:00 - 02/01/2027 06:59) + Lintas Tahun & Bulan
   assert('1.15', 'Shift Malam Lintas Hari (01/01 21:00, 02/01 00:00, 02/01 06:59=T; 02/01 07:00, 01/01 01:40=F; 31/12->01/01 01:40=T; 31/01->01/02 03:15=T)',
     'true|true|true|false|false|true|true',
     `${matchesOperationalShift('2027-01-01','21:00','MALAM','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-02','00:00','MALAM','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-02','06:59','MALAM','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-02','07:00','PAGI','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-01','01:40','MALAM','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-01','01:40','MALAM','2026-12-31','MALAM')}|${matchesOperationalShift('2027-02-01','03:15','MALAM','2027-01-31','MALAM')}`);
-  // Test v2.12 (1.16): Tarikan C-G Lintas Hari (31/12/2026 MALAM menarik 31/12 23:55 + 01/01 01:40; 01/01/2027 MALAM menarik 01/01 21:10)
+  // Test v2.13 (1.16): Tarikan C-G Lintas Hari (31/12/2026 MALAM menarik 31/12 23:55 + 01/01 01:40; 01/01/2027 MALAM menarik 01/01 21:10)
   const lapMlm31 = computeLaporanShiftMetrics('2026-12-31', 'MALAM', DEMO_MENERIMA, DEMO_MERUJUK);
   const lapMlm01 = computeLaporanShiftMetrics('2027-01-01', 'MALAM', DEMO_MENERIMA, DEMO_MERUJUK);
   assert('1.16', 'Tarikan Lintas Hari Demo (31/12 MALAM=2 masuk; 01/01 MALAM=1 masuk)', '2|1',
     `${lapMlm31.totalRujukMasuk}|${lapMlm01.totalRujukMasuk}`);
-  // Test v2.12 (1.17): Saran Tab Bulan Baru (JAN 2027->FEB 2027, DESEMBER 2026->JANUARI 2027, JANUARI->FEBRUARI)
+  // Test v2.13 (1.17): Saran Tab Bulan Baru (JAN 2027->FEB 2027, DESEMBER 2026->JANUARI 2027, JANUARI->FEBRUARI)
   assert('1.17', 'Saran Tab Bulan Baru Laporan (JAN 2027, DESEMBER 2026, JANUARI)',
     'FEB 2027|JANUARI 2027|FEBRUARI',
     `${suggestNextSheetName('JAN 2027','kendala')}|${suggestNextSheetName('DESEMBER 2026','kendala')}|${suggestNextSheetName('JANUARI','kendala')}`);
-  // Test v2.12 (1.18): Pengayaan Payload AI (Diagnosa, SLA, Respon Time per Shift, Sistem & Multi-RS)
-  const demoSumV28 = buildCompactAiSummary({ label: 'Demo Uji v2.12', rows: DEMO_MENERIMA, isoDate: '2027-01-01', shiftFilter: '' });
+  // Test v2.13 (1.18): Pengayaan Payload AI (Diagnosa, SLA, Respon Time per Shift, Sistem & Multi-RS)
+  const demoSumV28 = buildCompactAiSummary({ label: 'Demo Uji v2.13', rows: DEMO_MENERIMA, isoDate: '2027-01-01', shiftFilter: '' });
   const hasEnrichedKeys = Boolean(
     demoSumV28.slaResponTime && demoSumV28.responTimePerShift &&
     demoSumV28.distribusiSistemRujukan && demoSumV28.performaMerujukKeluar &&
     Array.isArray(demoSumV28.topDiagnosaMasuk) && demoSumV28.topDiagnosaMasuk.length > 0
   );
-  assert('1.18', 'Pengayaan Data Input Gemini AI v2.12 (Diagnosa/SLA/Shift/Sistem/Multi-RS)', 'true', String(hasEnrichedKeys));
-  // Test v2.12 (1.19): Generator Kesimpulan & Masukan Garis Besar + Kolom J terstruktur
+  assert('1.18', 'Pengayaan Data Input Gemini AI v2.13 (Diagnosa/SLA/Shift/Sistem/Multi-RS)', 'true', String(hasEnrichedKeys));
+  // Test v2.13 (1.19): Generator Kesimpulan & Masukan Garis Besar + Kolom J terstruktur
   const demoTk = generateLocalExecutiveTakeaway(demoSumV28);
   const demoColJ = buildColJHeuristicText(demoSumV28);
   assert('1.19', 'Output Kesimpulan & Masukan Garis Besar + Micro-Executive Kolom J',
     'true|true|true',
     `${demoTk.indexOf('Kesimpulan Garis Besar') !== -1}|${demoTk.indexOf('Masukan Garis Besar') !== -1}|${demoColJ.indexOf('Kendala:') !== -1 && demoColJ.indexOf('Saran:') !== -1}`);
-  // Test v2.12 (1.20): Batas Ketat Micro-Executive Kolom J (≤250 kar, ≤3 baris, tanpa \n\n & tanpa markdown **)
+  // Test v2.13 (1.20): Batas Ketat Micro-Executive Kolom J (≤250 kar, ≤3 baris, tanpa \n\n & tanpa markdown **)
   const longSampleJ = '## Ringkasan\n**Kendala:** Bed ICU/HCU penuh terus menerus di semua shift karena antrean pasien kritis meningkat tajam dari RS luar daerah dan subspesialis belum lengkap.\n\n**RT:** Respon Time SPGDT sangat cepat 00:02 menit namun konsul IGD masih 00:18 menit.\n\n**Saran:** Segera perbarui kapasitas bed real-time setiap awal shift dan wajibkan input SISRUTE.\n\nBaris keempat yang harus dipangkas.';
   const microRes = formatColJMicroText(longSampleJ, 250);
   const microOk = microRes.length <= 250 && microRes.split('\n').length <= 3 && microRes.indexOf('\n\n') === -1 && microRes.indexOf('**') === -1 && microRes.indexOf('##') === -1;
   assert('1.20', 'Kompresi Micro-Executive Kolom J (≤250 kar, ≤3 baris, 0 markdown)', 'true', String(microOk));
-  // Test v2.12 (1.21): Estimasi Baris Cetak & Indikator Karakter Kolom J
-  assert('1.21', 'Estimator Baris Cetak & Kontrol Style Kolom J v2.12',
+  // Test v2.13 (1.21): Estimasi Baris Cetak & Indikator Karakter Kolom J
+  assert('1.21', 'Estimator Baris Cetak & Kontrol Style Kolom J v2.13',
     'true|true',
     `${estimateColJPrintLines(demoColJ, 52) >= 2 && estimateColJPrintLines(demoColJ, 52) <= 5}|${Boolean(document.getElementById('kj-char-counter') && document.getElementById('kj-save-note'))}`);
-  // Test v2.12 (1.22): Pemisahan Respon Time & Petugas Rujuk #1 (23:18->23:19 = 00:01 Petugas A) vs Re-Rujuk #2 (06:45->06:46 = 00:01 Petugas B)
+  // Test v2.13 (1.22): Pemisahan Respon Time & Petugas Rujuk #1 (23:18->23:19 = 00:01 Petugas A) vs Re-Rujuk #2 (06:45->06:46 = 00:01 Petugas B)
   const rrLogTest = buildRerujukLogV210({
     seq: 2, tanggal: '2027-01-01', shift: 'PAGI',
     jamKirim: '06:45', jamTerima: '06:46', jamKonsulIgd: '06:48', jamAcc: '06:55',
@@ -6935,13 +7227,13 @@ function runStage1SelfTests() {
   assert('1.22', 'RT & Petugas Terpisah Re-Rujuk (#1: 00:01/PETUGAS A; #2: 00:01/PETUGAS B)',
     '2|00:01|PETUGAS A|00:01|PETUGAS B',
     `${rrEvs.length}|${rrEvs[0]?.metrics?.spgdtStr}|${rrEvs[0]?.petugasSpgdt}|${rrEvs[1]?.metrics?.spgdtStr}|${rrEvs[1]?.petugasSpgdt}`);
-  // Test v2.12 (1.23): Pagination 20/Halaman pada Tab Respon Time (45 kejadian -> 3 hal, hal 2: 21-40, hal 3: 41-45)
+  // Test v2.13 (1.23): Pagination 20/Halaman pada Tab Respon Time (45 kejadian -> 3 hal, hal 2: 21-40, hal 3: 41-45)
   const pgRt2 = paginateArray(Array.from({ length: 45 }, (_, i) => i + 1), 2, 20);
   const pgRt3 = paginateArray(Array.from({ length: 45 }, (_, i) => i + 1), 3, 20);
   assert('1.23', 'Pagination 20/Hal Tab Respon Time & DOM #pagination-respontime',
     '3|21|40|41|45|true',
     `${pgRt2.totalPages}|${pgRt2.startNum}|${pgRt2.endNum}|${pgRt3.startNum}|${pgRt3.endNum}|${Boolean(document.getElementById('pagination-respontime'))}`);
-  // Test v2.12 (1.24): Sinkronisasi 6 Nilai Baku Kolom TOLAK (X) & Round-Trip 3 Alasan Kondisional (Sp, Post-Op, Fasilitas)
+  // Test v2.13 (1.24): Sinkronisasi 6 Nilai Baku Kolom TOLAK (X) & Round-Trip 3 Alasan Kondisional (Sp, Post-Op, Fasilitas)
   const tolakVals = Array.from(document.querySelectorAll('#m-tolak-select option')).map(o => o.value).filter(Boolean);
   const c1 = combineTolakValue('Tidak Tersedia Spesialis/ Sub Spesialis :', 'Sp.Endokrin');
   const c2 = combineTolakValue('Pasien Post Operasi di RS lain', 'RSUD Hermina');
@@ -6953,13 +7245,13 @@ function runStage1SelfTests() {
   assert('1.24', '6 Nilai Baku Kolom TOLAK & Round-Trip Detail (Sp/PostOp/Fasilitas)',
     'true|Sp.Endokrin|RSUD Hermina|ERCP',
     `${exact6Ok}|${p1.detail}|${p2.detail}|${p3.detail}`);
-  // Test v2.12 (1.25): Kompatibilitas Data Lama Kolom TOLAK (tanpa detail / titik dua lama) & Preview UI
+  // Test v2.13 (1.25): Kompatibilitas Data Lama Kolom TOLAK (tanpa detail / titik dua lama) & Preview UI
   const pLegacyNoDet = parseTolakValue('Pasien Post Operasi di RS lain :');
   const pExactNoDet = parseTolakValue('Pasien Post Operasi di RS lain');
-  assert('1.25', 'Kompatibilitas Parse Kolom TOLAK Legacy & Live Preview UI v2.12',
+  assert('1.25', 'Kompatibilitas Parse Kolom TOLAK Legacy & Live Preview UI v2.13',
     'Pasien Post Operasi di RS lain|Pasien Post Operasi di RS lain|true',
     `${pLegacyNoDet.option}|${pExactNoDet.option}|${Boolean(document.getElementById('m-tolak-preview'))}`);
-  // Test v2.12 (1.26): Statistik Dashboard Menerima Rujukan (byTerima, byTerimaRuang, byTerimaKeputusan) & Grouped Tolak
+  // Test v2.13 (1.26): Statistik Dashboard Menerima Rujukan (byTerima, byTerimaRuang, byTerimaKeputusan) & Grouped Tolak
   const demoDashStats = computeStats(DEMO_MENERIMA);
   const accSesuai = demoDashStats.byTerima['Sesuai Kebutuhan Perujuk'] || 0;
   const accIc = demoDashStats.byTerima['Diterima dengan IC (tidak sesuai kebutuhan perujuk)'] || 0;
@@ -6970,7 +7262,7 @@ function runStage1SelfTests() {
   assert('1.26', 'Statistik Dashboard Menerima Rujukan (Status/Ruang/Kedatangan) & Grouped Tolak',
     '1|1|2|1|1|1',
     `${accSesuai}|${accIc}|${accKeb}|${accDatang}|${accWait}|${grpSp}`);
-  // Test v2.12 (1.27): Keberadaan Kartu & Toggle UI Dashboard Menerima Rujukan
+  // Test v2.13 (1.27): Keberadaan Kartu & Toggle UI Dashboard Menerima Rujukan
   const hasDashTerimaDom = Boolean(
     document.getElementById('card-top-terima') &&
     document.getElementById('top-terima-list') &&
@@ -6981,7 +7273,34 @@ function runStage1SelfTests() {
     document.getElementById('btn-dash-tolak-kategori') &&
     document.getElementById('btn-dash-tolak-detail')
   );
-  assert('1.27', 'DOM Kartu Dashboard Menerima Rujukan & Toggle Interaktif v2.12', 'true', String(hasDashTerimaDom));
+  assert('1.27', 'DOM Kartu Dashboard Menerima Rujukan & Toggle Interaktif v2.13', 'true', String(hasDashTerimaDom));
+  // Test v2.13 (1.28): Statistik Dashboard Batal Rujuk & Proses/On Konsul/Lainnya + Pemisahan 4 Status pada byRuang
+  const bCount = demoDashStats.batal || 0;
+  const pCount = demoDashStats.proses || 0;
+  const bAlasan = demoDashStats.byBatal['BATAL RUJUK SUDAH LAHIR'] || 0;
+  const pOnKonsul = demoDashStats.byProses['ON KONSUL'] || 0;
+  const ruangBatalKeb = (demoDashStats.byRuang['KEBIDANAN'] && demoDashStats.byRuang['KEBIDANAN'].batal) || 0;
+  const ruangProsesIcu = (demoDashStats.byRuang['ICU'] && demoDashStats.byRuang['ICU'].proses) || 0;
+  assert('1.28', 'Statistik Dashboard Batal Rujuk & Proses/On Konsul + 4 Status Ruangan',
+    '1|1|1|1|1|1',
+    `${bCount}|${pCount}|${bAlasan}|${pOnKonsul}|${ruangBatalKeb}|${ruangProsesIcu}`);
+  // Test v2.13 (1.29): DOM KPI & Kartu Rekap Batal Rujuk + Proses/On Konsul/Lainnya
+  const hasBatalProsesDom = Boolean(
+    document.getElementById('kpi-batal') &&
+    document.getElementById('kpi-proses') &&
+    document.getElementById('hero-proses-count') &&
+    document.getElementById('card-top-batal') &&
+    document.getElementById('top-batal-list') &&
+    document.getElementById('btn-dash-batal-keterangan') &&
+    document.getElementById('btn-dash-batal-ruang') &&
+    document.getElementById('btn-dash-batal-faskes') &&
+    document.getElementById('card-top-proses') &&
+    document.getElementById('top-proses-list') &&
+    document.getElementById('btn-dash-proses-status') &&
+    document.getElementById('btn-dash-proses-ruang') &&
+    document.getElementById('btn-dash-proses-faskes')
+  );
+  assert('1.29', 'DOM KPI & Kartu Rekap Batal Rujuk + Proses/On Konsul v2.13', 'true', String(hasBatalProsesDom));
 
   const passCount = results.filter(r => r.pass).length;
   const box = document.getElementById('selftest-results');
@@ -6999,7 +7318,7 @@ function runStage1SelfTests() {
 function openSettingsModal(scrollToTest = false) {
   document.getElementById('input-api-url').value = STATE.apiUrl || '';
   const srvBadge = STATE.serverVersion
-    ? ` • Versi Server GAS: v${STATE.serverVersion}${isServerVersionOutdated(STATE.serverVersion) ? ' (PERLU UPDATE KE v2.12!)' : ' (Kompatibel ✓)'}`
+    ? ` • Versi Server GAS: v${STATE.serverVersion}${isServerVersionOutdated(STATE.serverVersion) ? ' (PERLU UPDATE KE v2.12+!)' : ' (Kompatibel ✓)'}`
     : '';
   document.getElementById('env-detected').textContent =
     (STATE.mode === 'gas_native' ? 'Google Apps Script Native (Direct google.script.run)' :
@@ -7075,7 +7394,7 @@ function clearServerUrl() {
   detectEnvironment();
   refreshAllViews();
   closeModal('modal-settings');
-  showToast('Kembali ke Mode Demo v2.12.', 'info');
+  showToast('Kembali ke Mode Demo v2.13.', 'info');
 }
 
 function closeModal(id) {
