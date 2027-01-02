@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SPGDT Hybrid Cloud v2.13 — Sistem Penanggulangan Gawat Darurat Terpadu</title>
+  <title>SPGDT Hybrid Cloud v2.14 — Sistem Penanggulangan Gawat Darurat Terpadu</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -118,6 +118,23 @@
         text-align: center;
         font-weight: 700;
       }
+      .print-laporan-table { font-size: 7.5pt; line-height: 1.28; }
+      .print-laporan-table th {
+        background: #e0e7ff !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        text-align: center;
+        font-weight: 700;
+      }
+      .print-laporan-table th.th-masuk { background: #e0f2fe !important; }
+      .print-laporan-table th.th-keluar { background: #ffe4e6 !important; }
+      .print-laporan-table th.th-analisa { background: #ccfbf1 !important; }
+      .print-laporan-table tfoot td {
+        background: #f1f5f9 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        font-weight: 800;
+      }
       .print-ai-body { font-size: 10.5pt; line-height: 1.5; color: #0f172a; }
     }
   </style>
@@ -137,7 +154,7 @@
   <!-- SIDEBAR -->
   <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 transform -translate-x-full lg:translate-x-0 lg:static transition-transform duration-200 sidebar-grad text-slate-100 flex-shrink-0 flex flex-col justify-between shadow-2xl">
     <div>
-      <!-- BRANDING SPGDT v2.13 -->
+      <!-- BRANDING SPGDT v2.14 -->
       <div class="p-5 border-b border-white/10 flex items-center justify-between gap-2">
         <div class="flex items-center gap-3">
           <div id="brand-icon-slot" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-teal-400/20 to-cyan-500/30 border border-white/20 flex items-center justify-center flex-shrink-0 shadow-inner"></div>
@@ -249,8 +266,8 @@
     <!-- DEMO BANNER -->
     <div id="demo-banner" class="hidden mx-4 lg:mx-6 mt-4 p-3 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs text-amber-900 shadow-sm">
       <div class="flex items-center gap-2">
-        <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-extrabold text-[10px]">DEMO v2.13</span>
-        <span>Menampilkan data simulasi lengkap (3 shift, 6 kategori faskes, waktu HH:mm, riwayat Re-Rujuk &amp; data historis HH:mm). Hubungkan URL GAS untuk sinkronisasi live.</span>
+        <span class="px-2 py-0.5 rounded-full bg-amber-500 text-white font-extrabold text-[10px]">DEMO v2.14</span>
+        <span>Menampilkan data simulasi lengkap (3 shift, 6 kategori faskes, waktu , riwayat Re-Rujuk &amp; data historis). Hubungkan URL GAS untuk sinkronisasi live.</span>
       </div>
       <div class="flex items-center gap-2">
         <button onclick="openSettingsModal(true)" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold">
@@ -336,7 +353,7 @@
             <div id="kpi-tolak-pct" class="text-[11px] text-rose-100 font-semibold mt-1">0% dari total</div>
           </button>
 
-          <!-- 4. BARU v2.13: Batal Rujuk -->
+          <!-- 4. BARU v2.14: Batal Rujuk -->
           <button type="button" onclick="jumpToMenerimaWithFilter('BATAL')" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow-md shadow-amber-500/20">
             <div class="flex items-start justify-between gap-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-amber-100">Batal Rujuk</div>
@@ -346,7 +363,7 @@
             <div id="kpi-batal-pct" class="text-[11px] text-amber-100 font-semibold mt-1">0% dari total</div>
           </button>
 
-          <!-- 5. BARU v2.13: Proses / On Konsul / Lainnya -->
+          <!-- 5. BARU v2.14: Proses / On Konsul / Lainnya -->
           <button type="button" onclick="jumpToMenerimaWithFilter('PROSES')" class="kpi-card text-left rounded-2xl p-4 bg-gradient-to-br from-sky-500 to-blue-600 text-white shadow-md shadow-sky-600/20">
             <div class="flex items-start justify-between gap-2">
               <div class="text-[11px] font-bold uppercase tracking-wider text-sky-100">Proses / On Konsul</div>
@@ -411,7 +428,7 @@
 
         <!-- REKAP MENERIMA RUJUKAN & PENYEBAB PENOLAKAN RUJUKAN (SEJAJAR) -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- KARTU BARU v2.13: DASHBOARD MENERIMA RUJUKAN -->
+          <!-- KARTU BARU v2.14: DASHBOARD MENERIMA RUJUKAN -->
           <div id="card-top-terima" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
             <div>
               <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
@@ -446,47 +463,6 @@
               <div id="top-tolak-list" class="space-y-2.5 text-xs"></div>
             </div>
             <div id="top-tolak-footer" class="pt-3 mt-3 border-t border-slate-100"></div>
-          </div>
-        </div>
-
-        <!-- REKAP BATAL RUJUK & PROSES / ON KONSUL / LAINNYA (SEJAJAR — BARU v2.13) -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <!-- KARTU BARU v2.13: REKAP BATAL RUJUK -->
-          <div id="card-top-batal" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2">
-                  <h3 class="font-extrabold text-sm text-slate-800">Rekap Batal Rujuk</h3>
-                  <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[10px] font-bold">Pembatalan Rujukan</span>
-                </div>
-                <div class="inline-flex rounded-lg border border-amber-200 bg-amber-50/70 p-0.5 text-[10px]">
-                  <button type="button" id="btn-dash-batal-keterangan" onclick="setDashBatalMode('keterangan')" class="px-2 py-0.5 rounded-md font-extrabold bg-amber-500 text-white transition">Alasan</button>
-                  <button type="button" id="btn-dash-batal-ruang" onclick="setDashBatalMode('ruang')" class="px-2 py-0.5 rounded-md font-bold text-amber-900 hover:bg-amber-100 transition">Ruangan</button>
-                  <button type="button" id="btn-dash-batal-faskes" onclick="setDashBatalMode('faskes')" class="px-2 py-0.5 rounded-md font-bold text-amber-900 hover:bg-amber-100 transition">Faskes</button>
-                </div>
-              </div>
-              <div id="top-batal-list" class="space-y-2.5 text-xs"></div>
-            </div>
-            <div id="top-batal-footer" class="pt-3 mt-3 border-t border-slate-100"></div>
-          </div>
-
-          <!-- KARTU BARU v2.13: REKAP PROSES / ON KONSUL / LAINNYA -->
-          <div id="card-top-proses" class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col justify-between">
-            <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                <div class="flex items-center gap-2">
-                  <h3 class="font-extrabold text-sm text-slate-800">Rekap Proses / On Konsul / Lainnya</h3>
-                  <span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[10px] font-bold">Sedang Berjalan</span>
-                </div>
-                <div class="inline-flex rounded-lg border border-sky-200 bg-sky-50/70 p-0.5 text-[10px]">
-                  <button type="button" id="btn-dash-proses-status" onclick="setDashProsesMode('status')" class="px-2 py-0.5 rounded-md font-extrabold bg-sky-600 text-white transition">Status</button>
-                  <button type="button" id="btn-dash-proses-ruang" onclick="setDashProsesMode('ruang')" class="px-2 py-0.5 rounded-md font-bold text-sky-800 hover:bg-sky-100 transition">Ruangan</button>
-                  <button type="button" id="btn-dash-proses-faskes" onclick="setDashProsesMode('faskes')" class="px-2 py-0.5 rounded-md font-bold text-sky-800 hover:bg-sky-100 transition">Faskes</button>
-                </div>
-              </div>
-              <div id="top-proses-list" class="space-y-2.5 text-xs"></div>
-            </div>
-            <div id="top-proses-footer" class="pt-3 mt-3 border-t border-slate-100"></div>
           </div>
         </div>
 
@@ -647,6 +623,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-extrabold text-sm text-slate-800">Register Merujuk Pasien (Anti-Double Multi-RS)</span>
               <span id="badge-merujuk-count" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[11px] font-bold">0 pasien (0 RS)</span>
+              <span id="badge-merujuk-status-pills" class="inline-flex flex-wrap items-center gap-1 text-[10px]"></span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <select id="sheet-merujuk-select" onchange="changeSheet('merujuk', this.value)" class="text-xs font-semibold border border-slate-300 rounded-lg px-2.5 py-1.5 bg-slate-50"></select>
@@ -870,7 +847,7 @@
               <div>
                 <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-cyan-400/20 text-cyan-200 text-[11px] font-bold mb-1.5">GEMINI AI CLINICAL ANALYTICS</span>
                 <h3 class="text-lg font-extrabold">Analisis Laporan Harian &amp; Bulanan (Terima / Tolak / Re-Rujuk / Respon Time)</h3>
-                <p class="text-xs text-teal-100/80 mt-0.5">Analisis Menyeluruh 2 Lapis (Diagnosa, Spesialis, SLA per Shift, Sistem Rujukan &amp; Multi-RS) → <strong>Kesimpulan &amp; Masukan Garis Besar</strong> + Sinkronisasi Kolom C–J.</p>
+                <p class="text-xs text-teal-100/80 mt-0.5">Analisis Menyeluruh 2 Lapis (Diagnosa, Spesialis, SLA per Shift, Sistem Rujukan &amp; Multi-RS) → <strong>Kesimpulan &amp; Masukan Garis Besar</strong>.</p>
               </div>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -896,7 +873,7 @@
 
         <div id="ai-stats-preview" class="grid grid-cols-2 md:grid-cols-5 gap-3.5"></div>
 
-        <!-- KARTU SOROTAN: KESIMPULAN & MASUKAN GARIS BESAR (v2.13) -->
+        <!-- KARTU SOROTAN: KESIMPULAN & MASUKAN GARIS BESAR (v2.14) -->
         <div id="ai-takeaway-card" class="hidden rounded-2xl border-2 border-emerald-300 bg-gradient-to-br from-emerald-50/90 via-white to-teal-50/80 shadow-md p-5 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-emerald-200/80">
             <div>
@@ -943,20 +920,26 @@
           <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-indigo-100">
             <div>
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase">Integrasi Laporan Diterima &amp; Ditolak SPGDT (Kolom C–J)</span>
+                <span class="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-extrabold uppercase">Integrasi Laporan Diterima &amp; Ditolak SPGDT</span>
                 <span id="kj-ss-name" class="text-[11px] font-semibold text-slate-500">Tab per Bulan • Col A: Tgl • Col B: Shift • Col C–E: Masuk • Col F–G: Keluar • Col H–J: Analisa &amp; Kendala</span>
               </div>
-              <h4 class="font-extrabold text-sm text-slate-800 mt-1">Sinkronisasi Lengkap Permintaan Masuk, Keluar &amp; Analisis AI (Kolom C s/d J)</h4>
+              <h4 class="font-extrabold text-sm text-slate-800 mt-1">Sinkronisasi Lengkap Permintaan Masuk, Keluar &amp; Analisis AI</h4>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button type="button" onclick="recalcKendalaMetricsFromRegisters(true)" class="px-3 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-teal-800 text-xs font-bold transition" title="Tarik ulang angka C-G & teks H-I dari Register Menerima & Merujuk">
-                ⚡ Tarik Ulang C–I
+                ⚡ Tarik Ulang
               </button>
               <button type="button" onclick="promptCreateSheet('kendala')" id="btn-create-kendala-tab" class="px-3 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold transition" title="Duplikasi format tab bulan sebelumnya (Kolom A-B, warna & rumus terjaga, isi C-J dikosongkan)">
                 + Tab Bulan Baru
               </button>
               <button type="button" onclick="loadKendalaSheetInfo(true)" id="btn-load-kendala" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 text-xs font-bold transition">
                 🔄 Muat Tab &amp; Baris Spreadsheet
+              </button>
+              <button type="button" onclick="printLaporanDiterimaDitolak('shift')" id="btn-print-laporan-shift" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5" title="Cetak Laporan Diterima & Ditolak untuk Tanggal & Shift terpilih (Kolom A–J)">
+                <span id="btn-icon-print-lap-shift" class="icon-3d-sm w-4 h-4"></span><span>Print Shift</span>
+              </button>
+              <button type="button" onclick="printLaporanDiterimaDitolak('month')" id="btn-print-laporan-month" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition flex items-center gap-1.5" title="Cetak Rekap Laporan Diterima & Ditolak 1 Bulan Penuh (Kolom A–J + Total)">
+                <span id="btn-icon-print-lap-month" class="icon-3d-sm w-4 h-4"></span><span>Print Rekap Bulan</span>
               </button>
             </div>
           </div>
@@ -1073,7 +1056,7 @@
             <div class="space-y-1.5">
               <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer select-none">
                 <input type="checkbox" id="kj-include-metrics" checked class="w-4 h-4 rounded text-indigo-600 border-slate-300 focus:ring-indigo-500" />
-                <span>Simpan lengkap <strong>Kolom C–J</strong> (Permintaan Masuk, Keluar, Analisa &amp; Kendala AI)</span>
+                <span>Simpan lengkap <strong>Kolom</strong> (Permintaan Masuk, Keluar, Analisa &amp; Kendala AI)</span>
               </label>
               <label class="flex items-center gap-2 text-[11px] font-semibold text-emerald-800 cursor-pointer select-none">
                 <input type="checkbox" id="kj-save-note" checked class="w-4 h-4 rounded text-emerald-600 border-emerald-300 focus:ring-emerald-500" />
@@ -1081,7 +1064,7 @@
               </label>
             </div>
             <button type="button" onclick="saveToKendalaColJ()" id="btn-save-kendala" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-teal-600 hover:from-indigo-500 hover:to-teal-500 text-white text-xs font-extrabold shadow-md transition">
-              💾 Simpan Lengkap (Kolom C–J) ke Spreadsheet
+              💾 Simpan Lengkap ke Spreadsheet
             </button>
           </div>
         </div>
@@ -1111,7 +1094,7 @@
       <input type="hidden" id="m-isRerujuk" value="0" />
       <input type="hidden" id="m-rerujukSeq" value="2" />
 
-      <!-- BANNER MODE UPDATE RE-RUJUK v2.13 (WAKTU, RESPON TIME & PETUGAS TERPISAH PER KEJADIAN) -->
+      <!-- BANNER MODE UPDATE RE-RUJUK v2.14 (WAKTU, RESPON TIME & PETUGAS TERPISAH PER KEJADIAN) -->
       <div id="m-rerujuk-active-banner" class="hidden p-4 rounded-2xl bg-gradient-to-br from-indigo-50 via-white to-cyan-50 border-2 border-indigo-300 text-indigo-950 space-y-3 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-indigo-200">
           <div>
@@ -1489,7 +1472,7 @@
     <div class="px-5 py-3.5 bg-gradient-to-r from-slate-900 to-teal-900 text-white flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span id="modal-icon-settings" class="icon-3d-sm w-5 h-5"></span>
-        <h3 class="font-bold text-sm">Pengaturan Hybrid Cloud, Diagnostik &amp; Uji Logika v2.13</h3>
+        <h3 class="font-bold text-sm">Pengaturan Hybrid Cloud, Diagnostik &amp; Uji Logika v2.14</h3>
       </div>
       <button onclick="closeModal('modal-settings')" class="text-slate-300 hover:text-white text-xl font-bold leading-none">&times;</button>
     </div>
@@ -1600,8 +1583,8 @@
 
 <script>
 /* ============================================================================
- * SPGDT HYBRID CLOUD v2.13 - FRONTEND ENGINE
- * Revisi v2.13 (8 Poin Lengkap + 3 Tahap Pengujian):
+ * SPGDT HYBRID CLOUD v2.14 - FRONTEND ENGINE
+ * Revisi v2.14 (8 Poin Lengkap + 3 Tahap Pengujian):
  *   1. Filter Aksi: Semua, TERIMA, TOLAK, PROSES (On Konsul/Lainnya), BATAL
  *   2. Bagian 4: Select TERIMA, Select TOLAK (+ Conditional Input wajib), Select Keputusan Rujuk
  *   3. Menu Baru Respon Time (5 variabel waktu a..e, 3 metrik HH:mm mod 1440 mnt)
@@ -1617,12 +1600,12 @@ const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbzMZLleTXrdMSB0
 
 const STORAGE_KEYS = {
   API_URL: 'SPGDT_HYBRID_API_URL',
-  CACHE_DATA: 'SPGDT_HYBRID_CACHE_V213',
+  CACHE_DATA: 'SPGDT_HYBRID_CACHE_V214',
   AUTO_SYNC: 'SPGDT_HYBRID_AUTOSYNC',
   LAST_PETUGAS: 'SPGDT_LAST_PETUGAS'
 };
 
-// Daftar baku 3 Sistem Rujukan (Revisi v2.13)
+// Daftar baku 3 Sistem Rujukan (Revisi v2.14)
 const SISTEM_RUJUKAN_OPTIONS = ['SISRUTE', 'JAKCONNECT', 'NON SISTEM'];
 
 // Daftar baku 6 Kategori Faskes (Poin 5)
@@ -1681,8 +1664,6 @@ const STATE = {
   colJStyle: 'compact',
   dashTerimaMode: 'status',
   dashTolakMode: 'kategori',
-  dashBatalMode: 'keterangan',
-  dashProsesMode: 'status',
   lastAiMeta: '',
   autoSyncTimer: null,
   clockTimer: null,
@@ -1934,6 +1915,8 @@ function hydrateStatic3dIcons() {
     'btn-icon-print-rt': ['print', 'w-4 h-4'],
     'btn-icon-ai': ['sparkle', 'w-4 h-4'],
     'btn-icon-print-ai': ['print', 'w-4 h-4'],
+    'btn-icon-print-lap-shift': ['print', 'w-4 h-4'],
+    'btn-icon-print-lap-month': ['print', 'w-4 h-4'],
     'rt-hero-icon': ['timer', 'w-12 h-12'],
     'rt-kpi-icon-spgdt': ['timer', 'w-9 h-9'],
     'rt-kpi-icon-jawab': ['check', 'w-9 h-9'],
@@ -1951,7 +1934,7 @@ function hydrateStatic3dIcons() {
   });
 }
 
-// ================= DEMO DATASET v2.13 (3 SHIFT, 6 FASKES, HH:mm, RE-RUJUK & LEGACY) =================
+// ================= DEMO DATASET v2.14 (3 SHIFT, 6 FASKES, HH:mm, RE-RUJUK & LEGACY) =================
 const DEMO_MENERIMA = [
   {
     id:'Jan 2027::5', sheetName:'Jan 2027', rowIndex:5, tanggal:'31/12/2026', shift:'MALAM',
@@ -2509,7 +2492,7 @@ function parseRowTimestamp(dateStr, timeStr) {
   return new Date(parts[0], parts[1] - 1, parts[2], h, m, s, 0).getTime();
 }
 
-// POIN 6 & v2.13: Aturan Baku 3 Shift WIB & Shift Malam Lintas Hari
+// POIN 6 & v2.14: Aturan Baku 3 Shift WIB & Shift Malam Lintas Hari
 // PAGI  : 07:00 - 13:59 (Tanggal D)
 // SORE  : 14:00 - 20:59 (Tanggal D)
 // MALAM : 21:00 - 06:59 Hari Berikutnya (Tanggal D 21:00 s/d Tanggal D+1 06:59)
@@ -2688,7 +2671,7 @@ function isMenungguKedatangan(row) {
   return true;
 }
 
-// POIN 2 & v2.13: Conditional Parsing / Combining Alasan Tolak (sinkron 6 nilai baku Sheets + detail)
+// POIN 2 & v2.14: Conditional Parsing / Combining Alasan Tolak (sinkron 6 nilai baku Sheets + detail)
 function parseTolakValue(fullStr) {
   const s = safeStr(fullStr);
   if (!s) return { option: '', detail: '', requiresDetail: false, isLegacy: false };
@@ -2723,7 +2706,7 @@ function combineTolakValue(selectedOption, detailText) {
   return opt;
 }
 
-// POIN 4 & v2.13: Builder & Parser Log Re-Rujuk Terstruktur (Waktu, 3 Metrik RT & Petugas Independen)
+// POIN 4 & v2.14: Builder & Parser Log Re-Rujuk Terstruktur (Waktu, 3 Metrik RT & Petugas Independen)
 function buildRerujukLogV210(opts) {
   const seq = parseInt(opts.seq, 10) || 2;
   const tgl = isoToDdMmYyyy(opts.tanggal) || safeStr(opts.tanggal) || getTodayDdMmYyyy();
@@ -2747,7 +2730,7 @@ function parseRerujukLogs(keteranganStr) {
   if (!ket) return [];
   const entries = [];
 
-  // 1. Format Terstruktur v2.13 & v2.6-v2.13: [Re-Rujuk #N | ...]
+  // 1. Format Terstruktur v2.14 & v2.6-v2.14: [Re-Rujuk #N | ...]
   const reBracket = /\[Re-Rujuk\s*#(\d+)\s*\|([^\]]+)\]/gi;
   let m;
   while ((m = reBracket.exec(ket)) !== null) {
@@ -2755,7 +2738,7 @@ function parseRerujukLogs(keteranganStr) {
     const segs = m[2].split('|').map(s => safeStr(s)).filter(Boolean);
     if (!segs.length) continue;
 
-    // Cek apakah mengandung key-value v2.13 (Kirim: / Terima: / Petugas:)
+    // Cek apakah mengandung key-value v2.14 (Kirim: / Terima: / Petugas:)
     const isV210 = segs.some(s => /^(Kirim|Terima|KonsulIGD|KonsulSp|Jawab|RT|Petugas|DrIGD)\s*:/i.test(s));
     if (isV210) {
       let tanggal = '';
@@ -2812,7 +2795,7 @@ function parseRerujukLogs(keteranganStr) {
         source: 'v210'
       });
     } else if (segs.length >= 3) {
-      // Format v2.6-v2.13: [Re-Rujuk #2 | 01/01/2027 14:25:00 | Shift SORE | ACC / Bed Tersedia]
+      // Format v2.6-v2.14: [Re-Rujuk #2 | 01/01/2027 14:25:00 | Shift SORE | ACC / Bed Tersedia]
       const dtRaw = segs[0];
       const dtParts = dtRaw.split(/\s+/);
       const tglIso = parseDateToIso(dtParts[0]);
@@ -2888,7 +2871,7 @@ function inferAksiFromRerujukNote(statusNote, fallbackRow) {
   return fallbackRow ? getAksiStatus(fallbackRow) : 'PROSES';
 }
 
-// v2.13: Ekspansi setiap baris Menerima menjadi daftar kejadian Respon Time independen
+// v2.14: Ekspansi setiap baris Menerima menjadi daftar kejadian Respon Time independen
 // (Kejadian #1 + setiap Re-Rujuk #2/#3... yang memiliki timestamp terpisah & petugas sendiri)
 function expandResponTimeEvents(menerimaRows) {
   const rows = (Array.isArray(menerimaRows) ? menerimaRows : []).filter(isValidMenerimaRow);
@@ -2899,7 +2882,7 @@ function expandResponTimeEvents(menerimaRows) {
     const timedLogs = logs.filter(l => l.hasTimeMetrics);
     const m1 = computeRowResponMetrics(r);
     const hasAnyRerujuk = logs.length > 0;
-    // Deteksi anomali data historis pra-v2.13 (b-a > 2 jam pada baris yang punya Re-Rujuk lama tanpa waktu terpisah)
+    // Deteksi anomali data historis pra-v2.14 (b-a > 2 jam pada baris yang punya Re-Rujuk lama tanpa waktu terpisah)
     const legacyAnomaly = Boolean(m1.spgdtSec !== null && m1.spgdtSec > 7200 && hasAnyRerujuk && timedLogs.length === 0);
 
     // Event #1: Kejadian Awal
@@ -3178,7 +3161,7 @@ function isServerVersionOutdated(verStr) {
   if (!s) return false;
   const p = s.split('.').map(n => parseInt(n, 10) || 0);
   if (p[0] !== 2) return p[0] < 2;
-  return (p[1] || 0) < 12;
+  return (p[1] || 0) < 14;
 }
 
 function updateConnectionBadge() {
@@ -3193,15 +3176,15 @@ function updateConnectionBadge() {
     dot.className = outdated
       ? 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0'
       : 'w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0';
-    label.textContent = srvVer ? `GAS Native • Srv v${srvVer}` : 'GAS Native v2.13';
-    if (outdated) sub.textContent = 'Update Code.gs ke v2.12+!';
+    label.textContent = srvVer ? `GAS Native • Srv v${srvVer}` : 'GAS Native v2.14';
+    if (outdated) sub.textContent = 'Update Code.gs ke v2.14!';
     banner.classList.add('hidden');
   } else if (STATE.mode === 'vercel_api') {
     dot.className = outdated
       ? 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0'
       : 'w-2.5 h-2.5 rounded-full bg-emerald-400 flex-shrink-0';
-    label.textContent = srvVer ? `Hybrid • Srv v${srvVer}` : 'Hybrid Cloud v2.13';
-    if (outdated) sub.textContent = 'Deploy Code.gs v2.12+ (New ver)';
+    label.textContent = srvVer ? `Hybrid • Srv v${srvVer}` : 'Hybrid Cloud v2.14';
+    if (outdated) sub.textContent = 'Deploy Code.gs v2.14 (New ver)';
     banner.classList.add('hidden');
   } else {
     dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse flex-shrink-0';
@@ -3270,7 +3253,7 @@ async function syncAllData(manual = false) {
     if (!STATE.merujuk.length) STATE.merujuk = JSON.parse(JSON.stringify(DEMO_MERUJUK)).map(normalizeLoadedMerujukRow);
     STATE.headerMapInfo = { matchedCount: 29, expectedCount: 29, totalCols: 29, extraColumns: [] };
     refreshAllViews();
-    if (manual) showToast('Mode Demo v2.13 aktif. Hubungkan URL GAS untuk data live.', 'warning');
+    if (manual) showToast('Mode Demo v2.14 aktif. Hubungkan URL GAS untuk data live.', 'warning');
     return;
   }
 
@@ -3445,7 +3428,7 @@ async function promptCreateSheet(type) {
     sourceList = (STATE.kendalaInfo && Array.isArray(STATE.kendalaInfo.sheets)) ? STATE.kendalaInfo.sheets : [];
     defaultSource = (STATE.kendalaInfo && STATE.kendalaInfo.activeSheet) || sourceList[0] || '';
     if (STATE.mode !== 'demo' && !sourceList.length) {
-      showToast('Muat Tab Spreadsheet Laporan terlebih dahulu (pastikan backend Code.gs sudah versi v2.13).', 'warning');
+      showToast('Muat Tab Spreadsheet Laporan terlebih dahulu (pastikan backend Code.gs sudah versi v2.14).', 'warning');
       return;
     }
   } else {
@@ -4474,7 +4457,7 @@ async function submitMenerima(e) {
     petugasSpgdt: petugas
   };
 
-  // POIN 4 & v2.13: Format log terstruktur Re-Rujuk (waktu a..e, RT independen & petugas shift Re-Rujuk)
+  // POIN 4 & v2.14: Format log terstruktur Re-Rujuk (waktu a..e, RT independen & petugas shift Re-Rujuk)
   let rerujukNote = '';
   if (isRerujuk && rowIndex) {
     const rrTgl = isoToDdMmYyyy(document.getElementById('m-rr-tanggal').value) || getTodayDdMmYyyy();
@@ -4547,7 +4530,7 @@ async function submitMenerima(e) {
     STATE.menerima = snapshot;
     refreshAllViews();
     const errMsg = safeStr(err && err.message ? err.message : String(err));
-    const hintVal = /validasi|validation/i.test(errMsg) ? ' — Pastikan Code-v2.12.js sudah di-deploy (New version) di Google Apps Script.' : '';
+    const hintVal = /validasi|validation/i.test(errMsg) ? ' — Pastikan Code-v2.14.js sudah di-deploy (New version) di Google Apps Script.' : '';
     showToast('Gagal menyimpan (di-rollback): ' + errMsg + hintVal, 'error');
   }
 }
@@ -4592,11 +4575,13 @@ async function deleteMenerima(id) {
 // ================= FILTERING, RENDERING & MULTI-RS MERUJUK =================
 // Pengelompokan 1 Pasien = 1 Kasus Master-Detail (Anti-Double di UI & Statistik)
 function computeMerujukGroupStatus(destinations) {
-  const statuses = destinations.map(d => safeStr(d.statusRujukan).toUpperCase() || 'MENUNGGU');
+  const statuses = (Array.isArray(destinations) ? destinations : []).map(d => safeStr(d.statusRujukan).toUpperCase() || 'MENUNGGU');
+  // Status Final Tunggal per Kasus (100% Eksklusif / Anti-Double antar Filter):
+  // Prioritas: DITERIMA > BATAL RUJUK > DITOLAK > MENUNGGU
+  // Jika sudah ada keputusan (DITERIMA/DITOLAK/BATAL RUJUK) di salah satu RS,
+  // kasus TIDAK lagi berstatus MENUNGGU.
   if (statuses.indexOf('DITERIMA') !== -1) return 'DITERIMA';
-  if (statuses.indexOf('MENUNGGU') !== -1) return 'MENUNGGU';
-  if (statuses.indexOf('DITOLAK') !== -1 && statuses.every(s => s === 'DITOLAK')) return 'DITOLAK';
-  if (statuses.every(s => s === 'BATAL RUJUK')) return 'BATAL RUJUK';
+  if (statuses.indexOf('BATAL RUJUK') !== -1) return 'BATAL RUJUK';
   if (statuses.indexOf('DITOLAK') !== -1) return 'DITOLAK';
   return 'MENUNGGU';
 }
@@ -4668,7 +4653,7 @@ function applyFiltersMerujuk(resetPage = true) {
     if (tanggal && iso !== tanggal) return false;
     if (ruangan && safeStr(g.kebutuhanRuangan).toUpperCase() !== ruangan) return false;
     if (kamar && !g.destinations.some(d => safeStr(d.ketersediaanKamar).toUpperCase() === kamar)) return false;
-    if (statusR && !g.destinations.some(d => safeStr(d.statusRujukan || 'MENUNGGU').toUpperCase() === statusR)) return false;
+    if (statusR && safeStr(g.overallStatus).toUpperCase() !== statusR) return false;
     if (q) {
       const hay = [
         g.namaPasien, g.diagnosa, g.kebutuhanRuangan, g.petugasSpgdt, g.overallStatus,
@@ -4693,6 +4678,21 @@ function applyFiltersMerujuk(resetPage = true) {
 
   const totalRs = STATE.filteredMerujuk.length;
   document.getElementById('badge-merujuk-count').textContent = `${filteredGroups.length} pasien (${totalRs} tujuan RS)`;
+  const pillsEl = document.getElementById('badge-merujuk-status-pills');
+  if (pillsEl) {
+    let cAcc = 0, cTlk = 0, cBtl = 0, cTgg = 0;
+    filteredGroups.forEach(g => {
+      if (g.overallStatus === 'DITERIMA') cAcc++;
+      else if (g.overallStatus === 'DITOLAK') cTlk++;
+      else if (g.overallStatus === 'BATAL RUJUK') cBtl++;
+      else cTgg++;
+    });
+    pillsEl.innerHTML =
+      `<span class="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold">Diterima: ${cAcc}</span>` +
+      `<span class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-800 font-bold">Ditolak: ${cTlk}</span>` +
+      `<span class="px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-bold">Batal: ${cBtl}</span>` +
+      `<span class="px-1.5 py-0.5 rounded-full bg-slate-100 text-slate-700 font-bold">Menunggu: ${cTgg}</span>`;
+  }
   renderTableMerujuk();
   renderDashboard();
 }
@@ -5398,32 +5398,9 @@ function getTolakCategoryLabel(rawTolak) {
   return { category: cleanCat, detail: safeStr(parsed.detail) };
 }
 
-function getBatalReasonLabel(row) {
-  const rawKet = safeStr(row.keterangan)
-    .replace(/\[Re-Rujuk[^\]]*\]/gi, '')
-    .replace(/\[Kirim ulang[^\]]*\]/gi, '')
-    .replace(/\[Tiba Shift[^\]]*\]/gi, '')
-    .replace(/\|+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (rawKet) return rawKet.length > 65 ? (rawKet.slice(0, 62) + '…') : rawKet;
-  const kep = safeStr(row.keputusanRujuk);
-  if (kep && kep.toUpperCase() !== 'BATAL RUJUK') return kep;
-  return 'Batal Rujuk (Belum Dirinci)';
-}
-
-function getProsesSubStatusLabel(row) {
-  const kep = safeStr(row.keputusanRujuk);
-  const kepU = kep.toUpperCase();
-  if (kepU.indexOf('ON KONSUL') !== -1) return 'ON KONSUL';
-  if (kep) return kep;
-  return 'Menunggu Keputusan (Belum ACC/Tolak)';
-}
-
 function computeStats(list) {
   let terima = 0, tolak = 0, batal = 0, proses = 0, rerujukCases = 0;
-  let batalPascaAcc = 0, batalPraAcc = 0;
-  let prosesOnKonsul = 0, prosesLainnya = 0;
+
   let spgdtSecList = [], jawabSecList = [], igdSecList = [];
   const byRuang = {};
   const byTerima = {};
@@ -5432,12 +5409,7 @@ function computeStats(list) {
   const byTolak = {};
   const byTolakGrouped = {};
   const byTolakDetails = {};
-  const byBatal = {};
-  const byBatalRuang = {};
-  const byBatalFaskes = {};
-  const byProses = {};
-  const byProsesRuang = {};
-  const byProsesFaskes = {};
+
   const byFaskes = {};
   const byShift = { PAGI: 0, SORE: 0, MALAM: 0 };
   const bySistem = { SISRUTE: 0, JAKCONNECT: 0, 'NON SISTEM': 0 };
@@ -5493,23 +5465,7 @@ function computeStats(list) {
       }
     }
 
-    if (st === 'BATAL') {
-      const bReason = getBatalReasonLabel(r);
-      byBatal[bReason] = (byBatal[bReason] || 0) + 1;
-      byBatalRuang[rg] = (byBatalRuang[rg] || 0) + 1;
-      byBatalFaskes[fkCat] = (byBatalFaskes[fkCat] || 0) + 1;
-      if (safeStr(r.terima) || safeStr(r.jamAcc)) batalPascaAcc++;
-      else batalPraAcc++;
-    }
 
-    if (st === 'PROSES') {
-      const pLabel = getProsesSubStatusLabel(r);
-      byProses[pLabel] = (byProses[pLabel] || 0) + 1;
-      byProsesRuang[rg] = (byProsesRuang[rg] || 0) + 1;
-      byProsesFaskes[fkCat] = (byProsesFaskes[fkCat] || 0) + 1;
-      if (pLabel === 'ON KONSUL') prosesOnKonsul++;
-      else prosesLainnya++;
-    }
 
     byFaskes[fkCat] = (byFaskes[fkCat] || 0) + 1;
 
@@ -5528,16 +5484,14 @@ function computeStats(list) {
   return {
     total: list.length,
     terima, tolak, batal, proses,
-    batalPascaAcc, batalPraAcc,
-    prosesOnKonsul, prosesLainnya,
+
     rerujukCases,
     avgSpgdtStr: avgSpgdtSec !== null ? durationSecToHHmmss(avgSpgdtSec) : '00:00',
     avgJawabStr: avgJawabSec !== null ? durationSecToHHmmss(avgJawabSec) : '00:00',
     avgIgdStr: avgIgdSec !== null ? durationSecToHHmmss(avgIgdSec) : '00:00',
     byRuang, byTerima, byTerimaRuang, byTerimaKeputusan,
     byTolak, byTolakGrouped, byTolakDetails,
-    byBatal, byBatalRuang, byBatalFaskes,
-    byProses, byProsesRuang, byProsesFaskes,
+
     byFaskes, byShift, bySistem
   };
 }
@@ -5564,32 +5518,6 @@ function setDashTolakMode(mode) {
     btn.className = active
       ? 'px-2 py-0.5 rounded-md font-extrabold bg-rose-600 text-white transition'
       : 'px-2 py-0.5 rounded-md font-bold text-rose-800 hover:bg-rose-100 transition';
-  });
-  renderDashboard();
-}
-
-function setDashBatalMode(mode) {
-  STATE.dashBatalMode = (mode === 'ruang' || mode === 'faskes') ? mode : 'keterangan';
-  ['keterangan', 'ruang', 'faskes'].forEach(m => {
-    const btn = document.getElementById('btn-dash-batal-' + m);
-    if (!btn) return;
-    const active = (STATE.dashBatalMode === m);
-    btn.className = active
-      ? 'px-2 py-0.5 rounded-md font-extrabold bg-amber-500 text-white transition'
-      : 'px-2 py-0.5 rounded-md font-bold text-amber-900 hover:bg-amber-100 transition';
-  });
-  renderDashboard();
-}
-
-function setDashProsesMode(mode) {
-  STATE.dashProsesMode = (mode === 'ruang' || mode === 'faskes') ? mode : 'status';
-  ['status', 'ruang', 'faskes'].forEach(m => {
-    const btn = document.getElementById('btn-dash-proses-' + m);
-    if (!btn) return;
-    const active = (STATE.dashProsesMode === m);
-    btn.className = active
-      ? 'px-2 py-0.5 rounded-md font-extrabold bg-sky-600 text-white transition'
-      : 'px-2 py-0.5 rounded-md font-bold text-sky-800 hover:bg-sky-100 transition';
   });
   renderDashboard();
 }
@@ -5626,9 +5554,10 @@ function renderDashboard() {
   const merujukGroups = STATE.filteredMerujukGroups || groupMerujukCases(STATE.filteredMerujuk);
   document.getElementById('kpi-merujuk').textContent = merujukGroups.length;
 
-  const rTerima = STATE.filteredMerujuk.filter(r => safeStr(r.statusRujukan).toUpperCase() === 'DITERIMA').length;
-  const rTolak = STATE.filteredMerujuk.filter(r => safeStr(r.statusRujukan).toUpperCase() === 'DITOLAK').length;
-  document.getElementById('kpi-merujuk-sub').textContent = `${STATE.filteredMerujuk.length} RS • ${rTerima} Terima • ${rTolak} Tolak`;
+  const rTerima = merujukGroups.filter(g => g.overallStatus === 'DITERIMA').length;
+  const rTolak = merujukGroups.filter(g => g.overallStatus === 'DITOLAK').length;
+  const rTunggu = merujukGroups.filter(g => g.overallStatus === 'MENUNGGU').length;
+  document.getElementById('kpi-merujuk-sub').textContent = `${STATE.filteredMerujuk.length} RS • ${rTerima} Terima • ${rTolak} Tolak • ${rTunggu} Tunggu`;
 
   const uniqueMerujukCases = groupMerujukCases(STATE.merujuk).length;
   document.getElementById('hero-rerujuk-count').textContent = `${s.rerujukCases} kasus`;
@@ -5639,7 +5568,7 @@ function renderDashboard() {
   document.getElementById('hero-summary-line').textContent =
     `${s.total} masuk • ${s.terima} diterima • ${s.tolak} ditolak • ${s.batal} batal • ${s.proses} proses/konsul • Avg SPGDT ${s.avgSpgdtStr} • Shift ${getCurrentShiftWib()} (WIB).`;
 
-  // === v2.13: KARTU DASHBOARD MENERIMA RUJUKAN (SERAGAM DENGAN PENOLAKAN) ===
+  // === v2.14: KARTU DASHBOARD MENERIMA RUJUKAN (SERAGAM DENGAN PENOLAKAN) ===
   const terimaListEl = document.getElementById('top-terima-list');
   const terimaFootEl = document.getElementById('top-terima-footer');
   if (terimaListEl) {
@@ -5741,118 +5670,6 @@ function renderDashboard() {
           <div class="text-sm font-extrabold text-sky-900">${s.proses}</div>
         </div>
       </div>`;
-  }
-
-  // === v2.13: KARTU BARU REKAP BATAL RUJUK ===
-  const batalListEl = document.getElementById('top-batal-list');
-  const batalFootEl = document.getElementById('top-batal-footer');
-  if (batalListEl) {
-    let entriesBatal = [];
-    if (STATE.dashBatalMode === 'ruang') {
-      entriesBatal = Object.entries(s.byBatalRuang).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    } else if (STATE.dashBatalMode === 'faskes') {
-      entriesBatal = Object.entries(s.byBatalFaskes).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    } else {
-      entriesBatal = Object.entries(s.byBatal).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    }
-
-    const maxB = entriesBatal.length ? entriesBatal[0][1] : 1;
-    batalListEl.innerHTML = entriesBatal.length
-      ? entriesBatal.map(([k, v]) => {
-          const pct = s.batal ? Math.round((v / s.batal) * 100) : 0;
-          const barW = Math.max(4, Math.round((v / maxB) * 100));
-          let clickAttr = `onclick="jumpToMenerimaWithFilter('BATAL', '', '${escapeHtml(k === 'Batal Rujuk (Belum Dirinci)' ? '' : k.replace(/…$/, ''))}')"`;
-          if (STATE.dashBatalMode === 'ruang') {
-            clickAttr = `onclick="jumpToMenerimaWithFilter('BATAL', '${escapeHtml(k === 'TIDAK DIISI' ? '' : k)}', '')"`;
-          } else if (STATE.dashBatalMode === 'faskes') {
-            clickAttr = `onclick="jumpToMenerimaWithFilter('BATAL', '', '', '${escapeHtml(k === 'LAINNYA' ? '' : k)}')"`;
-          }
-          return `<div ${clickAttr} class="group cursor-pointer rounded-lg p-1 -mx-1 hover:bg-amber-50/70 transition" title="Klik untuk melihat daftar pasien Batal Rujuk di Register Menerima">
-            <div class="flex justify-between gap-2 mb-0.5">
-              <span class="font-semibold text-slate-700 group-hover:text-amber-900">${escapeHtml(k)}</span>
-              <span class="font-extrabold text-amber-600 whitespace-nowrap">${v}x <span class="font-semibold text-slate-400 text-[10px]">(${pct}%)</span></span>
-            </div>
-            <div class="h-2 bg-amber-100 rounded-full overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full transition-all duration-300" style="width:${barW}%"></div>
-            </div>
-          </div>`;
-        }).join('')
-      : `<div class="text-slate-400">Tidak ada kasus Batal Rujuk pada filter aktif.</div>`;
-
-    if (batalFootEl) {
-      const pctBatalAll = s.total ? Math.round((s.batal / s.total) * 100) : 0;
-      batalFootEl.innerHTML = `
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="p-1.5 rounded-xl bg-amber-50 border border-amber-200">
-            <div class="text-[9px] font-bold uppercase text-amber-800">Total Batal</div>
-            <div class="text-sm font-extrabold text-amber-950">${s.batal} <span class="text-[10px] font-semibold">(${pctBatalAll}%)</span></div>
-          </div>
-          <div class="p-1.5 rounded-xl bg-orange-50 border border-orange-200">
-            <div class="text-[9px] font-bold uppercase text-orange-700">Pasca ACC</div>
-            <div class="text-sm font-extrabold text-orange-900">${s.batalPascaAcc}</div>
-          </div>
-          <div class="p-1.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-[9px] font-bold uppercase text-slate-600">Pra-ACC</div>
-            <div class="text-sm font-extrabold text-slate-800">${s.batalPraAcc}</div>
-          </div>
-        </div>`;
-    }
-  }
-
-  // === v2.13: KARTU BARU REKAP PROSES / ON KONSUL / LAINNYA ===
-  const prosesListEl = document.getElementById('top-proses-list');
-  const prosesFootEl = document.getElementById('top-proses-footer');
-  if (prosesListEl) {
-    let entriesProses = [];
-    if (STATE.dashProsesMode === 'ruang') {
-      entriesProses = Object.entries(s.byProsesRuang).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    } else if (STATE.dashProsesMode === 'faskes') {
-      entriesProses = Object.entries(s.byProsesFaskes).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    } else {
-      entriesProses = Object.entries(s.byProses).sort((a, b) => b[1] - a[1]).slice(0, 8);
-    }
-
-    const maxP = entriesProses.length ? entriesProses[0][1] : 1;
-    prosesListEl.innerHTML = entriesProses.length
-      ? entriesProses.map(([k, v]) => {
-          const pct = s.proses ? Math.round((v / s.proses) * 100) : 0;
-          const barW = Math.max(4, Math.round((v / maxP) * 100));
-          let clickAttr = `onclick="jumpToMenerimaWithFilter('PROSES', '', '${escapeHtml(k === 'Menunggu Keputusan (Belum ACC/Tolak)' ? '' : k)}')"`;
-          if (STATE.dashProsesMode === 'ruang') {
-            clickAttr = `onclick="jumpToMenerimaWithFilter('PROSES', '${escapeHtml(k === 'TIDAK DIISI' ? '' : k)}', '')"`;
-          } else if (STATE.dashProsesMode === 'faskes') {
-            clickAttr = `onclick="jumpToMenerimaWithFilter('PROSES', '', '', '${escapeHtml(k === 'LAINNYA' ? '' : k)}')"`;
-          }
-          return `<div ${clickAttr} class="group cursor-pointer rounded-lg p-1 -mx-1 hover:bg-sky-50/70 transition" title="Klik untuk melihat daftar pasien Proses / On Konsul di Register Menerima">
-            <div class="flex justify-between gap-2 mb-0.5">
-              <span class="font-semibold text-slate-700 group-hover:text-sky-900">${escapeHtml(k)}</span>
-              <span class="font-extrabold text-sky-600 whitespace-nowrap">${v}x <span class="font-semibold text-slate-400 text-[10px]">(${pct}%)</span></span>
-            </div>
-            <div class="h-2 bg-sky-100 rounded-full overflow-hidden">
-              <div class="h-full bg-gradient-to-r from-sky-500 to-blue-600 rounded-full transition-all duration-300" style="width:${barW}%"></div>
-            </div>
-          </div>`;
-        }).join('')
-      : `<div class="text-slate-400">Tidak ada kasus Proses / On Konsul pada filter aktif.</div>`;
-
-    if (prosesFootEl) {
-      const pctProsesAll = s.total ? Math.round((s.proses / s.total) * 100) : 0;
-      prosesFootEl.innerHTML = `
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="p-1.5 rounded-xl bg-sky-50 border border-sky-200">
-            <div class="text-[9px] font-bold uppercase text-sky-700">On Konsul</div>
-            <div class="text-sm font-extrabold text-sky-900">${s.prosesOnKonsul}</div>
-          </div>
-          <div class="p-1.5 rounded-xl bg-indigo-50 border border-indigo-200">
-            <div class="text-[9px] font-bold uppercase text-indigo-700">Menunggu / Lain</div>
-            <div class="text-sm font-extrabold text-indigo-900">${s.prosesLainnya}</div>
-          </div>
-          <div class="p-1.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="text-[9px] font-bold uppercase text-slate-600">Total Proses</div>
-            <div class="text-sm font-extrabold text-slate-800">${s.proses} <span class="text-[10px] font-semibold">(${pctProsesAll}%)</span></div>
-          </div>
-        </div>`;
-    }
   }
 
   // POIN 5 & 6: Distribusi 6 Kategori Faskes Baku, 3 Shift & 3 Sistem Rujukan
@@ -6545,7 +6362,7 @@ function generateLocalHeuristicMarkdown(summary) {
 ${summary.topAlasanTolak.length ? summary.topAlasanTolak.map(x => '- ' + x).join('\n') : '- Tidak ada kasus penolakan pada periode ini.'}
 
 ## 5. Tindak Lanjut & Catatan AI
-- Hubungkan backend GAS v2.13 yang memiliki \`GEMINI_API_KEY\` di Script Properties untuk narasi analisis klinis menyeluruh langsung dari Gemini AI.`;
+- Hubungkan backend GAS v2.14 yang memiliki \`GEMINI_API_KEY\` di Script Properties untuk narasi analisis klinis menyeluruh langsung dari Gemini AI.`;
 }
 
 function renderMarkdownSafe(md) {
@@ -6664,7 +6481,7 @@ async function runGeminiAnalysis() {
       const colJCompact = buildColJHeuristicText(summary);
       const colJMedium = buildColJMediumText(summary);
       STATE.lastAiText = md;
-      STATE.lastAiMeta = `Analisis Lokal v2.13 • ${ds.label} • ${getTodayDdMmYyyy()} ${getCurrentTimeHHmmss()}`;
+      STATE.lastAiMeta = `Analisis Lokal v2.14 • ${ds.label} • ${getTodayDdMmYyyy()} ${getCurrentTimeHHmmss()}`;
       document.getElementById('ai-meta-info').textContent = STATE.lastAiMeta;
       renderAiTakeawayCard(takeaway, STATE.lastAiMeta);
       document.getElementById('ai-output').innerHTML = renderMarkdownSafe(md);
@@ -6755,9 +6572,9 @@ async function loadKendalaSheetInfo(manual = false, requestedSheet = '') {
         box.innerHTML = `
           <div class="font-extrabold text-rose-950">⚠️ Backend Google Apps Script masih menjalankan ${escapeHtml(srvInfo)} (${escapeHtml(msg)})</div>
           <div class="text-[11px] text-rose-800 leading-relaxed">
-            Fitur <strong>Laporan Diterima &amp; Ditolak (Kolom C–J)</strong> &amp; <strong>+ Tab Bulan Baru</strong> membutuhkan <code>Code-v2.12.js</code> aktif di deployment Web App Anda.
+            Fitur <strong>Laporan Diterima &amp; Ditolak (Kolom C–J)</strong> &amp; <strong>+ Tab Bulan Baru</strong> membutuhkan <code>Code-v2.14.js</code> aktif di deployment Web App Anda.
             <ol class="list-decimal pl-5 mt-1 space-y-0.5">
-              <li>Tempel seluruh isi <strong>Code-v2.12.js</strong> ke <code>Code.gs</code> di Apps Script lalu simpan (<strong>Ctrl+S</strong>).</li>
+              <li>Tempel seluruh isi <strong>Code-v2.14.js</strong> ke <code>Code.gs</code> di Apps Script lalu simpan (<strong>Ctrl+S</strong>).</li>
               <li>Klik <strong>Deploy → Manage deployments → Edit (ikon pensil) → Version: New version → Deploy</strong>.</li>
               <li>Jika Anda sempat membuat <em>New deployment</em> baru, salin URL <code>/exec</code> terbarunya lalu simpan lewat tombol di bawah.</li>
             </ol>
@@ -6879,7 +6696,7 @@ async function saveToKendalaColJ() {
   } catch (err) {
     showToast('Gagal menyimpan ke Spreadsheet: ' + err.message, 'error');
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '💾 Simpan Lengkap (Kolom C–J) ke Spreadsheet'; }
+    if (btn) { btn.disabled = false; btn.textContent = '💾 Simpan Lengkap ke Spreadsheet'; }
   }
 }
 
@@ -6990,7 +6807,7 @@ function printRegisterMenerima() {
 
   document.getElementById('print-container').innerHTML = `
     <div style="text-align:center; margin-bottom:6px; font-family:Arial,sans-serif;">
-      <div style="font-size:12pt; font-weight:800;">LAPORAN REGISTER MENERIMA RUJUKAN SPGDT (v2.13)</div>
+      <div style="font-size:12pt; font-weight:800;">LAPORAN REGISTER MENERIMA RUJUKAN SPGDT (v2.14)</div>
       <div style="font-size:8pt; color:#334155;">Filter: ${escapeHtml(buildFilterSummaryText())} • Dicetak: ${getTodayDdMmYyyy()} ${getCurrentTimeHHmmss()} WIB • Total: ${rows.length} baris</div>
     </div>
     <table class="print-table print-menerima-table">
@@ -7119,6 +6936,201 @@ function printAiAnalysis() {
   window.print();
 }
 
+function buildMonthlyLaporanRowsFromRegisters(refIsoDate) {
+  const ym = safeStr(refIsoDate).slice(0, 7) || getTodayIso().slice(0, 7);
+  const dateShiftKeys = new Map();
+  const addKey = (iso, sh) => {
+    if (!iso || iso.slice(0, 7) !== ym) return;
+    const s = SHIFT_OPTIONS.indexOf(sh) !== -1 ? sh : 'PAGI';
+    const key = `${iso}|${s}`;
+    if (!dateShiftKeys.has(key)) dateShiftKeys.set(key, { iso, shift: s });
+  };
+
+  STATE.menerima.filter(isValidMenerimaRow).forEach(r => {
+    const iso = parseDateToIso(r.tanggal);
+    const tm = normalizeTimeStr(r.jamTerima || r.jamKirim);
+    const mins = timeToMinutes(tm);
+    const sh = tm ? getShiftFromTime(tm) : (safeStr(r.shift).toUpperCase() || 'PAGI');
+    const opIso = (sh === 'MALAM' && mins !== null && mins < 420) ? addDaysIso(iso, -1) : iso;
+    addKey(opIso, sh);
+  });
+
+  groupMerujukCases(STATE.merujuk).forEach(g => {
+    const iso = parseDateToIso(g.tgl || g.tglPermintaan);
+    const firstJam = (g.destinations.find(d => normalizeTimeStr(d.jamRujuk)) || {}).jamRujuk || '';
+    const mins = timeToMinutes(firstJam);
+    const sh = firstJam ? getShiftFromTime(firstJam) : 'PAGI';
+    const opIso = (sh === 'MALAM' && mins !== null && mins < 420) ? addDaysIso(iso, -1) : iso;
+    addKey(opIso, sh);
+  });
+
+  const shiftOrder = { PAGI: 1, SORE: 2, MALAM: 3 };
+  const sorted = Array.from(dateShiftKeys.values()).sort((a, b) => {
+    if (a.iso !== b.iso) return a.iso.localeCompare(b.iso);
+    return (shiftOrder[a.shift] || 9) - (shiftOrder[b.shift] || 9);
+  });
+
+  return sorted.map(item => {
+    const m = computeLaporanShiftMetrics(item.iso, item.shift);
+    const shLetter = item.shift === 'PAGI' ? 'P' : (item.shift === 'SORE' ? 'S' : 'M');
+    return {
+      tanggal: isoToDdMmYyyy(item.iso),
+      shift: shLetter,
+      colC: m.totalRujukMasuk,
+      colD: m.totalDiterima,
+      colE: m.totalDitolak,
+      colF: m.totalRujukKeluar,
+      colG: m.totalDiterimaRsLain,
+      colH: m.kebutuhanRuanganText,
+      colI: m.alasanPenolakanText,
+      colJ: '-'
+    };
+  });
+}
+
+function buildLaporanPrintHtml(title, subtitle, rows) {
+  const safeNum = v => {
+    const n = parseInt(safeStr(v), 10);
+    return isNaN(n) ? 0 : n;
+  };
+  let totC = 0, totD = 0, totE = 0, totF = 0, totG = 0;
+
+  const bodyHtml = rows.map(r => {
+    const c = safeNum(r.colC);
+    const d = safeNum(r.colD);
+    const e = safeNum(r.colE);
+    const f = safeNum(r.colF);
+    const g = safeNum(r.colG);
+    totC += c; totD += d; totE += e; totF += f; totG += g;
+    return `
+      <tr>
+        <td style="text-align:center; white-space:nowrap; font-weight:bold;">${escapeHtml(r.tanggal || '-')}</td>
+        <td style="text-align:center; font-weight:bold;">${escapeHtml(r.shift || '-')}</td>
+        <td style="text-align:center; font-weight:bold;">${escapeHtml(r.colC !== '' && r.colC !== undefined ? String(r.colC) : '0')}</td>
+        <td style="text-align:center; color:#047857; font-weight:bold;">${escapeHtml(r.colD !== '' && r.colD !== undefined ? String(r.colD) : '0')}</td>
+        <td style="text-align:center; color:#be123c; font-weight:bold;">${escapeHtml(r.colE !== '' && r.colE !== undefined ? String(r.colE) : '0')}</td>
+        <td style="text-align:center; font-weight:bold;">${escapeHtml(r.colF !== '' && r.colF !== undefined ? String(r.colF) : '0')}</td>
+        <td style="text-align:center; color:#3730a3; font-weight:bold;">${escapeHtml(r.colG !== '' && r.colG !== undefined ? String(r.colG) : '0')}</td>
+        <td style="white-space:pre-line;">${escapeHtml(r.colH || '-')}</td>
+        <td style="white-space:pre-line;">${escapeHtml(r.colI || '-')}</td>
+        <td style="white-space:pre-line;">${escapeHtml(r.colJ || '-')}</td>
+      </tr>`;
+  }).join('');
+
+  return `
+    <div style="font-family:Arial,sans-serif;">
+      <div style="text-align:center; margin-bottom:8px;">
+        <div style="font-size:12.5pt; font-weight:800;">${escapeHtml(title)}</div>
+        <div style="font-size:8.5pt; color:#334155;">${escapeHtml(subtitle)} • Dicetak: ${getTodayDdMmYyyy()} ${getCurrentTimeHHmmss()} WIB</div>
+      </div>
+      <table class="print-table print-laporan-table">
+        <thead>
+          <tr>
+            <th rowspan="2" style="width:68px;">TGL</th>
+            <th rowspan="2" style="width:38px;">SHIFT</th>
+            <th colspan="3" class="th-masuk">PERMINTAAN MASUK (MENERIMA)</th>
+            <th colspan="2" class="th-keluar">PERMINTAAN KELUAR (MERUJUK)</th>
+            <th colspan="2" class="th-analisa">ANALISA PENOLAKAN / RUANGAN</th>
+            <th rowspan="2" style="width:22%;">KENDALA LAYANAN RUJUKAN (KOLOM J)</th>
+          </tr>
+          <tr>
+            <th class="th-masuk" style="width:44px;">MASUK<br/>(C)</th>
+            <th class="th-masuk" style="width:46px;">TERIMA<br/>(D)</th>
+            <th class="th-masuk" style="width:44px;">TOLAK<br/>(E)</th>
+            <th class="th-keluar" style="width:46px;">KELUAR<br/>(F)</th>
+            <th class="th-keluar" style="width:52px;">DITERIMA RS LAIN (G)</th>
+            <th class="th-analisa" style="width:14%;">KEBUTUHAN RUANGAN (H)</th>
+            <th class="th-analisa" style="width:22%;">ALASAN PENOLAKAN (I)</th>
+          </tr>
+        </thead>
+        <tbody>${bodyHtml}</tbody>
+        <tfoot>
+          <tr>
+            <td colspan="2" style="text-align:center;">TOTAL (${rows.length} baris)</td>
+            <td style="text-align:center;">${totC}</td>
+            <td style="text-align:center; color:#047857;">${totD}</td>
+            <td style="text-align:center; color:#be123c;">${totE}</td>
+            <td style="text-align:center;">${totF}</td>
+            <td style="text-align:center; color:#3730a3;">${totG}</td>
+            <td colspan="3" style="font-weight:normal; font-size:7pt; color:#475569;">Sumber: Sistem SPGDT RSUDC)</td>
+          </tr>
+        </tfoot>
+      </table>
+      <div style="margin-top:14px; display:flex; justify-content:space-between; font-size:8.5pt; page-break-inside:avoid;">
+        <div style="text-align:center; width:35%;">
+          <div>Petugas SPGDT,</div>
+          <div style="height:44px;"></div>
+          <div style="font-weight:bold; border-top:1px solid #64748b; display:inline-block; min-width:140px; padding-top:2px;">${escapeHtml(safeStr(localStorage.getItem(STORAGE_KEYS.LAST_PETUGAS)) || '( .................................... )')}</div>
+        </div>
+        <div style="text-align:center; width:35%;">
+          <div>Mengetahui, Koordinator / Kepala Ruangan IGD</div>
+          <div style="height:44px;"></div>
+          <div style="font-weight:bold; border-top:1px solid #64748b; display:inline-block; min-width:160px; padding-top:2px;">( .................................... )</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function printLaporanDiterimaDitolak(scope = 'shift') {
+  setPrintPaperSize('landscape');
+  const isoTgl = safeStr(document.getElementById('kj-tanggal')?.value) || getOperationalDateForNowWib().isoDate;
+  const sh = safeStr(document.getElementById('kj-shift')?.value).toUpperCase() || getCurrentShiftWib();
+  const sheetLabel = safeStr(document.getElementById('kj-sheet')?.value) || (STATE.kendalaInfo && STATE.kendalaInfo.activeSheet) || isoTgl.slice(0, 7);
+
+  let rows = [];
+  let title = 'LAPORAN DITERIMA & DITOLAK RUJUKAN SPGDT RSUDC';
+  let subtitle = '';
+
+  if (scope === 'month') {
+    if (STATE.kendalaInfo && Array.isArray(STATE.kendalaInfo.rows) && STATE.kendalaInfo.rows.length) {
+      const filled = STATE.kendalaInfo.rows.filter(r =>
+        hasMeaningfulText(r.colC) || hasMeaningfulText(r.colD) || hasMeaningfulText(r.colE) ||
+        hasMeaningfulText(r.colF) || hasMeaningfulText(r.colG) || hasMeaningfulText(r.colH) ||
+        hasMeaningfulText(r.colI) || hasMeaningfulText(r.colJText)
+      );
+      const src = filled.length ? filled : STATE.kendalaInfo.rows;
+      rows = src.map(r => ({
+        tanggal: r.effectiveTanggal || String(r.dayNum || '-'),
+        shift: r.rawShift || r.shift || '-',
+        colC: r.colC || '0',
+        colD: r.colD || '0',
+        colE: r.colE || '0',
+        colF: r.colF || '0',
+        colG: r.colG || '0',
+        colH: r.colH || '-',
+        colI: r.colI || '-',
+        colJ: r.colJText || '-'
+      }));
+      subtitle = `Rekap Bulanan Spreadsheet (${STATE.kendalaInfo.spreadsheetName || 'Laporan SPGDT'} • Tab: ${STATE.kendalaInfo.activeSheet || sheetLabel} • ${rows.length} shift tercatat)`;
+    } else {
+      rows = buildMonthlyLaporanRowsFromRegisters(isoTgl);
+      subtitle = `Rekap Bulanan dari Register Aktif (Bulan: ${isoTgl.slice(0, 7)} • ${rows.length} shift tercatat)`;
+    }
+    if (!rows.length) {
+      showToast('Tidak ada data Laporan Diterima & Ditolak untuk dicetak pada bulan tersebut.', 'warning');
+      return;
+    }
+  } else {
+    const shShort = sh === 'PAGI' ? 'P (PAGI)' : (sh === 'SORE' ? 'S (SORE)' : 'M (MALAM)');
+    rows = [{
+      tanggal: isoToDdMmYyyy(isoTgl) || '-',
+      shift: shShort,
+      colC: document.getElementById('kj-col-c')?.value ?? '0',
+      colD: document.getElementById('kj-col-d')?.value ?? '0',
+      colE: document.getElementById('kj-col-e')?.value ?? '0',
+      colF: document.getElementById('kj-col-f')?.value ?? '0',
+      colG: document.getElementById('kj-col-g')?.value ?? '0',
+      colH: safeStr(document.getElementById('kj-col-h')?.value) || '-',
+      colI: safeStr(document.getElementById('kj-col-i')?.value) || '-',
+      colJ: safeStr(document.getElementById('kj-text')?.value) || '-'
+    }];
+    subtitle = `Tab: ${sheetLabel} • Jendela: ${getShiftWindowLabel(isoTgl, sh)}`;
+  }
+
+  document.getElementById('print-container').innerHTML = buildLaporanPrintHtml(title, subtitle, rows);
+  window.print();
+}
+
 // ================= TAHAP 1: UNIT & LOGIC SELF-TEST RUNNER =================
 function runStage1SelfTests() {
   const results = [];
@@ -7154,65 +7166,65 @@ function runStage1SelfTests() {
   // Kompatibilitas Data Lama HH:mm:ss -> HH:mm & Input 24H ketat (tolak AM/PM & >23:59)
   assert('1.9', 'Normalisasi 24H (08:05:45->08:05, 0830->08:30, tolak 25:00 & PM)', '08:05|08:30||',
     `${normalizeTimeStr('08:05:45')}|${normalizeTimeStr('0830')}|${normalizeTimeStr('25:00')}|${normalizeTimeStr('08:30 PM')}`);
-  // Test v2.13 (1.10): Pagination 20/halaman (45 data = 3 hal, hal 3 = 5 data, no 41-45)
+  // Test v2.14 (1.10): Pagination 20/halaman (45 data = 3 hal, hal 3 = 5 data, no 41-45)
   const mock45 = Array.from({ length: 45 }, (_, i) => i + 1);
   const pg3 = paginateArray(mock45, 3, 20);
   const pgClamp = paginateArray(mock45.slice(0, 40), 3, 20);
   assert('1.10', 'Pagination 20/Hal (45->3 hal, hal 3: 41-45, auto-clamp 40->hal 2)', '3|41|45|2',
     `${pg3.totalPages}|${pg3.startNum}|${pg3.endNum}|${pgClamp.page}`);
-  // Test v2.13 (1.11): Zero <input type="time"> & Tanpa Badge Header Map
+  // Test v2.14 (1.11): Zero <input type="time"> & Tanpa Badge Header Map
   assert('1.11', 'Zero Native Time Input (Bebas AM/PM) & UI Bersih', '0|true',
     `${document.querySelectorAll('input[type="time"]').length}|${!document.getElementById('badge-header-sync')}`);
-  // Test v2.13 (1.12): 3 Opsi Baku Sistem Rujukan & Anti-Double Multi-RS
+  // Test v2.14 (1.12): 3 Opsi Baku Sistem Rujukan & Anti-Double Multi-RS
   const formSrOpts = Array.from(document.querySelectorAll('#m-sistemRujukan option')).map(o => o.value).filter(Boolean).join('|');
   const testGroups = groupMerujukCases(DEMO_MERUJUK);
   assert('1.12', 'Sistem Rujukan 3 Baku & Anti-Double Merujuk Multi-RS', 'SISRUTE|JAKCONNECT|NON SISTEM::1|3|DITERIMA',
     `${formSrOpts}::${testGroups.length}|${testGroups[0] ? testGroups[0].destinations.length : 0}|${testGroups[0] ? testGroups[0].overallStatus : ''}`);
-  // Test v2.13 (1.13): Geometri Jam Analog 24H Dual-Ring (Luar 00/03/06/09 & Dalam 12/15/18/21 + Menit 00/15/30/45)
+  // Test v2.14 (1.13): Geometri Jam Analog 24H Dual-Ring (Luar 00/03/06/09 & Dalam 12/15/18/21 + Menit 00/15/30/45)
   assert('1.13', 'Jam Analog 24H Dual-Ring & Menit',
     '0|3|6|9::12|15|18|21::0|15|30|45',
     `${analogCoordsToHour24(0,-86)}|${analogCoordsToHour24(86,0)}|${analogCoordsToHour24(0,86)}|${analogCoordsToHour24(-86,0)}::${analogCoordsToHour24(0,-54)}|${analogCoordsToHour24(54,0)}|${analogCoordsToHour24(0,54)}|${analogCoordsToHour24(-54,0)}::${analogCoordsToMinute(0,-84)}|${analogCoordsToMinute(84,0)}|${analogCoordsToMinute(0,84)}|${analogCoordsToMinute(-84,0)}`);
-  // Test v2.13 (1.14): Tarikan Kolom C-G (Masuk Menerima & Keluar Merujuk anti-double pada 01/01/2027 Shift PAGI)
+  // Test v2.14 (1.14): Tarikan Kolom C-G (Masuk Menerima & Keluar Merujuk anti-double pada 01/01/2027 Shift PAGI)
   const lapDemo = computeLaporanShiftMetrics('2027-01-01', 'PAGI', DEMO_MENERIMA, DEMO_MERUJUK);
   assert('1.14', 'Tarikan C-G Laporan SPGDT (01/01/2027 PAGI: C=2, D=1, E=1, F=1, G=1)', '2|1|1|1|1',
     `${lapDemo.totalRujukMasuk}|${lapDemo.totalDiterima}|${lapDemo.totalDitolak}|${lapDemo.totalRujukKeluar}|${lapDemo.totalDiterimaRsLain}`);
-  // Test v2.13 (1.15): Aturan Baku Shift Malam Lintas Hari (01/01/2027 21:00 - 02/01/2027 06:59) + Lintas Tahun & Bulan
+  // Test v2.14 (1.15): Aturan Baku Shift Malam Lintas Hari (01/01/2027 21:00 - 02/01/2027 06:59) + Lintas Tahun & Bulan
   assert('1.15', 'Shift Malam Lintas Hari (01/01 21:00, 02/01 00:00, 02/01 06:59=T; 02/01 07:00, 01/01 01:40=F; 31/12->01/01 01:40=T; 31/01->01/02 03:15=T)',
     'true|true|true|false|false|true|true',
     `${matchesOperationalShift('2027-01-01','21:00','MALAM','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-02','00:00','MALAM','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-02','06:59','MALAM','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-02','07:00','PAGI','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-01','01:40','MALAM','2027-01-01','MALAM')}|${matchesOperationalShift('2027-01-01','01:40','MALAM','2026-12-31','MALAM')}|${matchesOperationalShift('2027-02-01','03:15','MALAM','2027-01-31','MALAM')}`);
-  // Test v2.13 (1.16): Tarikan C-G Lintas Hari (31/12/2026 MALAM menarik 31/12 23:55 + 01/01 01:40; 01/01/2027 MALAM menarik 01/01 21:10)
+  // Test v2.14 (1.16): Tarikan C-G Lintas Hari (31/12/2026 MALAM menarik 31/12 23:55 + 01/01 01:40; 01/01/2027 MALAM menarik 01/01 21:10)
   const lapMlm31 = computeLaporanShiftMetrics('2026-12-31', 'MALAM', DEMO_MENERIMA, DEMO_MERUJUK);
   const lapMlm01 = computeLaporanShiftMetrics('2027-01-01', 'MALAM', DEMO_MENERIMA, DEMO_MERUJUK);
   assert('1.16', 'Tarikan Lintas Hari Demo (31/12 MALAM=2 masuk; 01/01 MALAM=1 masuk)', '2|1',
     `${lapMlm31.totalRujukMasuk}|${lapMlm01.totalRujukMasuk}`);
-  // Test v2.13 (1.17): Saran Tab Bulan Baru (JAN 2027->FEB 2027, DESEMBER 2026->JANUARI 2027, JANUARI->FEBRUARI)
+  // Test v2.14 (1.17): Saran Tab Bulan Baru (JAN 2027->FEB 2027, DESEMBER 2026->JANUARI 2027, JANUARI->FEBRUARI)
   assert('1.17', 'Saran Tab Bulan Baru Laporan (JAN 2027, DESEMBER 2026, JANUARI)',
     'FEB 2027|JANUARI 2027|FEBRUARI',
     `${suggestNextSheetName('JAN 2027','kendala')}|${suggestNextSheetName('DESEMBER 2026','kendala')}|${suggestNextSheetName('JANUARI','kendala')}`);
-  // Test v2.13 (1.18): Pengayaan Payload AI (Diagnosa, SLA, Respon Time per Shift, Sistem & Multi-RS)
-  const demoSumV28 = buildCompactAiSummary({ label: 'Demo Uji v2.13', rows: DEMO_MENERIMA, isoDate: '2027-01-01', shiftFilter: '' });
+  // Test v2.14 (1.18): Pengayaan Payload AI (Diagnosa, SLA, Respon Time per Shift, Sistem & Multi-RS)
+  const demoSumV28 = buildCompactAiSummary({ label: 'Demo Uji v2.14', rows: DEMO_MENERIMA, isoDate: '2027-01-01', shiftFilter: '' });
   const hasEnrichedKeys = Boolean(
     demoSumV28.slaResponTime && demoSumV28.responTimePerShift &&
     demoSumV28.distribusiSistemRujukan && demoSumV28.performaMerujukKeluar &&
     Array.isArray(demoSumV28.topDiagnosaMasuk) && demoSumV28.topDiagnosaMasuk.length > 0
   );
-  assert('1.18', 'Pengayaan Data Input Gemini AI v2.13 (Diagnosa/SLA/Shift/Sistem/Multi-RS)', 'true', String(hasEnrichedKeys));
-  // Test v2.13 (1.19): Generator Kesimpulan & Masukan Garis Besar + Kolom J terstruktur
+  assert('1.18', 'Pengayaan Data Input Gemini AI v2.14 (Diagnosa/SLA/Shift/Sistem/Multi-RS)', 'true', String(hasEnrichedKeys));
+  // Test v2.14 (1.19): Generator Kesimpulan & Masukan Garis Besar + Kolom J terstruktur
   const demoTk = generateLocalExecutiveTakeaway(demoSumV28);
   const demoColJ = buildColJHeuristicText(demoSumV28);
   assert('1.19', 'Output Kesimpulan & Masukan Garis Besar + Micro-Executive Kolom J',
     'true|true|true',
     `${demoTk.indexOf('Kesimpulan Garis Besar') !== -1}|${demoTk.indexOf('Masukan Garis Besar') !== -1}|${demoColJ.indexOf('Kendala:') !== -1 && demoColJ.indexOf('Saran:') !== -1}`);
-  // Test v2.13 (1.20): Batas Ketat Micro-Executive Kolom J (≤250 kar, ≤3 baris, tanpa \n\n & tanpa markdown **)
+  // Test v2.14 (1.20): Batas Ketat Micro-Executive Kolom J (≤250 kar, ≤3 baris, tanpa \n\n & tanpa markdown **)
   const longSampleJ = '## Ringkasan\n**Kendala:** Bed ICU/HCU penuh terus menerus di semua shift karena antrean pasien kritis meningkat tajam dari RS luar daerah dan subspesialis belum lengkap.\n\n**RT:** Respon Time SPGDT sangat cepat 00:02 menit namun konsul IGD masih 00:18 menit.\n\n**Saran:** Segera perbarui kapasitas bed real-time setiap awal shift dan wajibkan input SISRUTE.\n\nBaris keempat yang harus dipangkas.';
   const microRes = formatColJMicroText(longSampleJ, 250);
   const microOk = microRes.length <= 250 && microRes.split('\n').length <= 3 && microRes.indexOf('\n\n') === -1 && microRes.indexOf('**') === -1 && microRes.indexOf('##') === -1;
   assert('1.20', 'Kompresi Micro-Executive Kolom J (≤250 kar, ≤3 baris, 0 markdown)', 'true', String(microOk));
-  // Test v2.13 (1.21): Estimasi Baris Cetak & Indikator Karakter Kolom J
-  assert('1.21', 'Estimator Baris Cetak & Kontrol Style Kolom J v2.13',
+  // Test v2.14 (1.21): Estimasi Baris Cetak & Indikator Karakter Kolom J
+  assert('1.21', 'Estimator Baris Cetak & Kontrol Style Kolom J v2.14',
     'true|true',
     `${estimateColJPrintLines(demoColJ, 52) >= 2 && estimateColJPrintLines(demoColJ, 52) <= 5}|${Boolean(document.getElementById('kj-char-counter') && document.getElementById('kj-save-note'))}`);
-  // Test v2.13 (1.22): Pemisahan Respon Time & Petugas Rujuk #1 (23:18->23:19 = 00:01 Petugas A) vs Re-Rujuk #2 (06:45->06:46 = 00:01 Petugas B)
+  // Test v2.14 (1.22): Pemisahan Respon Time & Petugas Rujuk #1 (23:18->23:19 = 00:01 Petugas A) vs Re-Rujuk #2 (06:45->06:46 = 00:01 Petugas B)
   const rrLogTest = buildRerujukLogV210({
     seq: 2, tanggal: '2027-01-01', shift: 'PAGI',
     jamKirim: '06:45', jamTerima: '06:46', jamKonsulIgd: '06:48', jamAcc: '06:55',
@@ -7227,13 +7239,13 @@ function runStage1SelfTests() {
   assert('1.22', 'RT & Petugas Terpisah Re-Rujuk (#1: 00:01/PETUGAS A; #2: 00:01/PETUGAS B)',
     '2|00:01|PETUGAS A|00:01|PETUGAS B',
     `${rrEvs.length}|${rrEvs[0]?.metrics?.spgdtStr}|${rrEvs[0]?.petugasSpgdt}|${rrEvs[1]?.metrics?.spgdtStr}|${rrEvs[1]?.petugasSpgdt}`);
-  // Test v2.13 (1.23): Pagination 20/Halaman pada Tab Respon Time (45 kejadian -> 3 hal, hal 2: 21-40, hal 3: 41-45)
+  // Test v2.14 (1.23): Pagination 20/Halaman pada Tab Respon Time (45 kejadian -> 3 hal, hal 2: 21-40, hal 3: 41-45)
   const pgRt2 = paginateArray(Array.from({ length: 45 }, (_, i) => i + 1), 2, 20);
   const pgRt3 = paginateArray(Array.from({ length: 45 }, (_, i) => i + 1), 3, 20);
   assert('1.23', 'Pagination 20/Hal Tab Respon Time & DOM #pagination-respontime',
     '3|21|40|41|45|true',
     `${pgRt2.totalPages}|${pgRt2.startNum}|${pgRt2.endNum}|${pgRt3.startNum}|${pgRt3.endNum}|${Boolean(document.getElementById('pagination-respontime'))}`);
-  // Test v2.13 (1.24): Sinkronisasi 6 Nilai Baku Kolom TOLAK (X) & Round-Trip 3 Alasan Kondisional (Sp, Post-Op, Fasilitas)
+  // Test v2.14 (1.24): Sinkronisasi 6 Nilai Baku Kolom TOLAK (X) & Round-Trip 3 Alasan Kondisional (Sp, Post-Op, Fasilitas)
   const tolakVals = Array.from(document.querySelectorAll('#m-tolak-select option')).map(o => o.value).filter(Boolean);
   const c1 = combineTolakValue('Tidak Tersedia Spesialis/ Sub Spesialis :', 'Sp.Endokrin');
   const c2 = combineTolakValue('Pasien Post Operasi di RS lain', 'RSUD Hermina');
@@ -7245,13 +7257,13 @@ function runStage1SelfTests() {
   assert('1.24', '6 Nilai Baku Kolom TOLAK & Round-Trip Detail (Sp/PostOp/Fasilitas)',
     'true|Sp.Endokrin|RSUD Hermina|ERCP',
     `${exact6Ok}|${p1.detail}|${p2.detail}|${p3.detail}`);
-  // Test v2.13 (1.25): Kompatibilitas Data Lama Kolom TOLAK (tanpa detail / titik dua lama) & Preview UI
+  // Test v2.14 (1.25): Kompatibilitas Data Lama Kolom TOLAK (tanpa detail / titik dua lama) & Preview UI
   const pLegacyNoDet = parseTolakValue('Pasien Post Operasi di RS lain :');
   const pExactNoDet = parseTolakValue('Pasien Post Operasi di RS lain');
-  assert('1.25', 'Kompatibilitas Parse Kolom TOLAK Legacy & Live Preview UI v2.13',
+  assert('1.25', 'Kompatibilitas Parse Kolom TOLAK Legacy & Live Preview UI v2.14',
     'Pasien Post Operasi di RS lain|Pasien Post Operasi di RS lain|true',
     `${pLegacyNoDet.option}|${pExactNoDet.option}|${Boolean(document.getElementById('m-tolak-preview'))}`);
-  // Test v2.13 (1.26): Statistik Dashboard Menerima Rujukan (byTerima, byTerimaRuang, byTerimaKeputusan) & Grouped Tolak
+  // Test v2.14 (1.26): Statistik Dashboard Menerima Rujukan (byTerima, byTerimaRuang, byTerimaKeputusan) & Grouped Tolak
   const demoDashStats = computeStats(DEMO_MENERIMA);
   const accSesuai = demoDashStats.byTerima['Sesuai Kebutuhan Perujuk'] || 0;
   const accIc = demoDashStats.byTerima['Diterima dengan IC (tidak sesuai kebutuhan perujuk)'] || 0;
@@ -7262,7 +7274,7 @@ function runStage1SelfTests() {
   assert('1.26', 'Statistik Dashboard Menerima Rujukan (Status/Ruang/Kedatangan) & Grouped Tolak',
     '1|1|2|1|1|1',
     `${accSesuai}|${accIc}|${accKeb}|${accDatang}|${accWait}|${grpSp}`);
-  // Test v2.13 (1.27): Keberadaan Kartu & Toggle UI Dashboard Menerima Rujukan
+  // Test v2.14 (1.27): Keberadaan Kartu & Toggle UI Dashboard Menerima Rujukan
   const hasDashTerimaDom = Boolean(
     document.getElementById('card-top-terima') &&
     document.getElementById('top-terima-list') &&
@@ -7273,34 +7285,33 @@ function runStage1SelfTests() {
     document.getElementById('btn-dash-tolak-kategori') &&
     document.getElementById('btn-dash-tolak-detail')
   );
-  assert('1.27', 'DOM Kartu Dashboard Menerima Rujukan & Toggle Interaktif v2.13', 'true', String(hasDashTerimaDom));
-  // Test v2.13 (1.28): Statistik Dashboard Batal Rujuk & Proses/On Konsul/Lainnya + Pemisahan 4 Status pada byRuang
+  assert('1.27', 'DOM Kartu Dashboard Menerima Rujukan & Toggle Interaktif v2.14', 'true', String(hasDashTerimaDom));
+  // Test v2.14 (1.28): Dashboard KPI Batal/Proses & 4 Status Grafik Ruangan (Kartu Rekap Batal/Proses Dihapus)
   const bCount = demoDashStats.batal || 0;
   const pCount = demoDashStats.proses || 0;
-  const bAlasan = demoDashStats.byBatal['BATAL RUJUK SUDAH LAHIR'] || 0;
-  const pOnKonsul = demoDashStats.byProses['ON KONSUL'] || 0;
   const ruangBatalKeb = (demoDashStats.byRuang['KEBIDANAN'] && demoDashStats.byRuang['KEBIDANAN'].batal) || 0;
   const ruangProsesIcu = (demoDashStats.byRuang['ICU'] && demoDashStats.byRuang['ICU'].proses) || 0;
-  assert('1.28', 'Statistik Dashboard Batal Rujuk & Proses/On Konsul + 4 Status Ruangan',
-    '1|1|1|1|1|1',
-    `${bCount}|${pCount}|${bAlasan}|${pOnKonsul}|${ruangBatalKeb}|${ruangProsesIcu}`);
-  // Test v2.13 (1.29): DOM KPI & Kartu Rekap Batal Rujuk + Proses/On Konsul/Lainnya
-  const hasBatalProsesDom = Boolean(
-    document.getElementById('kpi-batal') &&
-    document.getElementById('kpi-proses') &&
-    document.getElementById('hero-proses-count') &&
-    document.getElementById('card-top-batal') &&
-    document.getElementById('top-batal-list') &&
-    document.getElementById('btn-dash-batal-keterangan') &&
-    document.getElementById('btn-dash-batal-ruang') &&
-    document.getElementById('btn-dash-batal-faskes') &&
-    document.getElementById('card-top-proses') &&
-    document.getElementById('top-proses-list') &&
-    document.getElementById('btn-dash-proses-status') &&
-    document.getElementById('btn-dash-proses-ruang') &&
-    document.getElementById('btn-dash-proses-faskes')
+  const cardsRemovedCleanly = !document.getElementById('card-top-batal') && !document.getElementById('card-top-proses');
+  assert('1.28', 'Dashboard v2.14 (KPI Batal/Proses Aktif, Kartu Rekap Batal/Proses Dihapus)',
+    '1|1|1|1|true',
+    `${bCount}|${pCount}|${ruangBatalKeb}|${ruangProsesIcu}|${cardsRemovedCleanly}`);
+  // Test v2.14 (1.29): Tombol & Engine Print Laporan Diterima & Ditolak SPGDT di Tab Analisis AI
+  const hasPrintLap = Boolean(
+    document.getElementById('btn-print-laporan-shift') &&
+    document.getElementById('btn-print-laporan-month') &&
+    typeof printLaporanDiterimaDitolak === 'function' &&
+    buildLaporanPrintHtml('UJI', 'Sub', [{ tanggal:'01/01/2027', shift:'P', colC:5, colD:3, colE:2, colF:1, colG:1, colH:'1. ICU : 2', colI:'1. FULL', colJ:'Kendala uji' }]).indexOf('TOTAL (1 baris)') !== -1
   );
-  assert('1.29', 'DOM KPI & Kartu Rekap Batal Rujuk + Proses/On Konsul v2.13', 'true', String(hasBatalProsesDom));
+  assert('1.29', 'Fitur Print Laporan Diterima & Ditolak (Shift & Rekap Bulan) v2.14', 'true', String(hasPrintLap));
+  // Test v2.14 (1.30): Filter Status Rujukan Merujuk Pasien Eksklusif (Anti-Double, Tidak Muncul di Menunggu bila Sudah Diputuskan)
+  const stMix1 = computeMerujukGroupStatus([{ statusRujukan: 'MENUNGGU' }, { statusRujukan: 'DITERIMA' }]);
+  const stMix2 = computeMerujukGroupStatus([{ statusRujukan: 'MENUNGGU' }, { statusRujukan: 'DITOLAK' }]);
+  const stMix3 = computeMerujukGroupStatus([{ statusRujukan: 'MENUNGGU' }, { statusRujukan: 'BATAL RUJUK' }]);
+  const stMix4 = computeMerujukGroupStatus([{ statusRujukan: 'DITOLAK' }, { statusRujukan: 'DITERIMA' }, { statusRujukan: 'BATAL RUJUK' }]);
+  const stMix5 = computeMerujukGroupStatus([{ statusRujukan: 'MENUNGGU' }, { statusRujukan: 'MENUNGGU' }]);
+  assert('1.30', 'Prioritas Status Tunggal Eksklusif Multi-RS (Tanpa Double di Menunggu)',
+    'DITERIMA|DITOLAK|BATAL RUJUK|DITERIMA|MENUNGGU',
+    `${stMix1}|${stMix2}|${stMix3}|${stMix4}|${stMix5}`);
 
   const passCount = results.filter(r => r.pass).length;
   const box = document.getElementById('selftest-results');
@@ -7318,7 +7329,7 @@ function runStage1SelfTests() {
 function openSettingsModal(scrollToTest = false) {
   document.getElementById('input-api-url').value = STATE.apiUrl || '';
   const srvBadge = STATE.serverVersion
-    ? ` • Versi Server GAS: v${STATE.serverVersion}${isServerVersionOutdated(STATE.serverVersion) ? ' (PERLU UPDATE KE v2.12+!)' : ' (Kompatibel ✓)'}`
+    ? ` • Versi Server GAS: v${STATE.serverVersion}${isServerVersionOutdated(STATE.serverVersion) ? ' (PERLU UPDATE KE v2.14!)' : ' (Kompatibel ✓)'}`
     : '';
   document.getElementById('env-detected').textContent =
     (STATE.mode === 'gas_native' ? 'Google Apps Script Native (Direct google.script.run)' :
@@ -7369,7 +7380,7 @@ async function saveAndTestServerUrl() {
       localStorage.setItem(STORAGE_KEYS.API_URL, url);
       updateConnectionBadge();
       closeModal('modal-settings');
-      const warnOut = isServerVersionOutdated(STATE.serverVersion) ? ' — Peringatan: Deploy Code-v2.12.js (New version) agar tab Laporan C-J aktif!' : '';
+      const warnOut = isServerVersionOutdated(STATE.serverVersion) ? ' — Peringatan: Deploy Code-v2.14.js (New version) agar tab Laporan C-J aktif!' : '';
       showToast(`Terhubung ke ${ping.spreadsheetName || 'Google Sheets'} (Server v${ping.version || '?'})${warnOut}`, isServerVersionOutdated(STATE.serverVersion) ? 'warning' : 'success');
       syncAllData(true);
       if (!isServerVersionOutdated(STATE.serverVersion)) loadKendalaSheetInfo(false);
@@ -7394,7 +7405,7 @@ function clearServerUrl() {
   detectEnvironment();
   refreshAllViews();
   closeModal('modal-settings');
-  showToast('Kembali ke Mode Demo v2.13.', 'info');
+  showToast('Kembali ke Mode Demo v2.14.', 'info');
 }
 
 function closeModal(id) {
