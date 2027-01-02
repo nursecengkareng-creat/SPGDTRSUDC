@@ -229,7 +229,7 @@
         </button>
         <div class="min-w-0">
           <h2 id="page-title" class="text-base sm:text-lg font-extrabold text-slate-800 truncate">Dashboard &amp; Pusat Kendali SPGDT</h2>
-          <p id="page-subtitle" class="text-[11px] sm:text-xs text-slate-500 truncate">Pemantauan rujukan masuk, rujukan keluar multi-RS, respon time HH:mm &amp; analisis AI</p>
+          <p id="page-subtitle" class="text-[11px] sm:text-xs text-slate-500 truncate">Pemantauan Rujukan Masuk, Rujukan Keluar Multi-RS, Respon time &amp; Analisis AI</p>
         </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
@@ -278,7 +278,7 @@
             <div class="flex items-center gap-4">
               <div id="hero-ambulance-slot" class="w-14 h-14 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center flex-shrink-0 shadow-lg"></div>
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-widest text-cyan-200">Emergency Referral Command Center • v2.10</div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-cyan-200">Emergency Referral Command Center • RSUDC</div>
                 <h3 class="text-lg sm:text-xl font-extrabold leading-tight">Monitoring SPGDT Real-Time &amp; Lintas Shift</h3>
                 <p id="hero-summary-line" class="text-xs text-teal-100/90 mt-0.5">Memuat ringkasan operasional rujukan...</p>
               </div>
@@ -622,9 +622,9 @@
             <div class="flex items-center gap-3.5">
               <span id="rt-hero-icon" class="icon-3d w-12 h-12"></span>
               <div>
-                <div class="text-[11px] font-bold uppercase tracking-widest text-sky-100">Evaluasi Kecepatan Layanan SPGDT • Format HH:mm</div>
+                <div class="text-[11px] font-bold uppercase tracking-widest text-sky-100">Evaluasi Kecepatan Layanan SPGDT • RSUDC</div>
                 <h3 class="text-lg sm:text-xl font-extrabold">Analitik Respon Time (5 Variabel Waktu &amp; Lintas Tengah Malam)</h3>
-                <p class="text-xs text-sky-100/90 mt-0.5">Menghitung <strong>Respon Time &amp; Petugas secara terpisah per kejadian</strong> (Rujuk #1 vs Re-Rujuk #2, #3...) dalam format 24 jam <code>HH:mm</code> mod 1440 menit, dengan pagination 20 data/halaman.</p>
+                <p class="text-xs text-sky-100/90 mt-0.5">Menghitung <strong>Respon Time &amp; Petugas secara terpisah per kejadian</strong> (Rujuk #1, Re-Rujuk #2, #3...)</p>
               </div>
             </div>
             <div class="flex flex-wrap gap-2 text-[10px]">
@@ -3253,10 +3253,10 @@ function switchTab(tabId) {
   });
 
   const titles = {
-    dashboard: ['Dashboard & Pusat Kendali SPGDT', 'Ringkasan performa rujukan, 6 kategori faskes, 3 shift & respon time HH:mm'],
+    dashboard: ['Dashboard & Pusat Kendali SPGDT', 'Ringkasan Performa Rujukan, 6 Kategori Faskes, 3 Shift & Respon Time'],
     menerima: ['Register Menerima SPGDT', 'Filter 4 status aksi, conditional alasan tolak, riwayat Re-Rujuk & Date/Time Picker'],
-    merujuk: ['Register Merujuk Pasien (Multi-RS & Status Rujukan)', 'Pencatatan multi-RS tujuan sekaligus dengan Kolom O (STATUS RUJUKAN) & HH:mm'],
-    respontime: ['Analitik Respon Time (HH:mm)', '5 variabel waktu utama (a..e) & 3 kalkulasi otomatis lintas tengah malam mod 1440 menit'],
+    merujuk: ['Register Merujuk Pasien (Multi-RS & Status Rujukan)', 'Pencatatan multi-RS tujuan sekaligus'],
+    respontime: ['Analitik Respon Time', '5 variabel waktu utama & 3 kalkulasi otomatis lintas tengah malam'],
     analisis: ['Analisis Harian & Bulanan AI Gemini', 'Evaluasi mendalam penyebab terima/tolak, respon time, 3 shift & kasus Re-Rujuk']
   };
   document.getElementById('page-title').textContent = titles[tabId][0];
@@ -6529,7 +6529,7 @@ function printResponTime() {
 
   document.getElementById('print-container').innerHTML = `
     <div style="text-align:center; margin-bottom:8px; font-family:Arial,sans-serif;">
-      <div style="font-size:13pt; font-weight:800;">LAPORAN ANALITIK RESPON TIME SPGDT (HH:mm)</div>
+      <div style="font-size:13pt; font-weight:800;">LAPORAN ANALITIK RESPON TIME SPGDT RSUDC</div>
       <div style="font-size:8.5pt; color:#334155;">Avg SPGDT (b-a): ${document.getElementById('rt-avg-spgdt').textContent} | Avg Menjawab (e-a): ${document.getElementById('rt-avg-jawab').textContent} | Avg Dr IGD (e-c): ${document.getElementById('rt-avg-igd').textContent} • Dicetak: ${getTodayDdMmYyyy()} ${getCurrentTimeHHmmss()} WIB</div>
     </div>
     <table class="print-table print-respontime-table">
